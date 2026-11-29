@@ -11,3 +11,9 @@ __pycache__/
 venv/
 
 # 说明：output/ 保留入库，作为回测结果的证据（净值序列、交易记录、指标、图表、报告）
+output/rerun_*/
+# 本地校验用的临时产物（PDF 预览、逐页截图、复跑对照）
+docs/_preview.pdf
+docs/_pv/
+output/_baseline_*.json
+output/_baseline_*.csv

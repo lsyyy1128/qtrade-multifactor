@@ -142,8 +142,6 @@ def grid_search(base: Config) -> tuple[Config, pd.DataFrame]:
         cfg.strategy.top_n = top_n
         cfg.factor.mom_long = mom_long
         cfg.timing.ma_window = ma_window
-        if ma_window < mom_long:
-            cfg.timing.ma_window = mom_long          # 均线窗口不得短于因子窗口过多
         t0 = time.time()
         try:
             _, stats = run_once(cfg)

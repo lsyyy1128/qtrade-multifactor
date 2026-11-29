@@ -1,0 +1,229 @@
+{
+  "config_name": "multifactor-liquidity300-v1",
+  "benchmark": "sh.000300",
+  "full": {
+    "strategy": {
+      "name": "strategy",
+      "start": "2018-01-02",
+      "end": "2026-11-27",
+      "trading_days": 2160,
+      "total_return": 0.23757757654104794,
+      "cagr": 0.02519178961225932,
+      "max_drawdown": -0.15700932238094845,
+      "max_dd_peak": "2020-01-13",
+      "max_dd_trough": "2020-03-23",
+      "sharpe": 0.09976831402682636,
+      "annual_vol": 0.0860634808354495,
+      "calmar": 0.16044773157568953
+    },
+    "benchmark": {
+      "name": "benchmark",
+      "start": "2018-01-02",
+      "end": "2026-11-27",
+      "trading_days": 2160,
+      "total_return": -0.005954885746440319,
+      "cagr": -0.0006968932632155367,
+      "max_drawdown": -0.45602577259234256,
+      "max_dd_peak": "2021-02-10",
+      "max_dd_trough": "2024-09-13",
+      "sharpe": -0.010282669051256542,
+      "annual_vol": 0.1933739463090578,
+      "calmar": -0.0015281883285980726
+    },
+    "excess_total": 0.24353246228748826,
+    "excess_cagr": 0.025888682875474855
+  },
+  "in_sample": {
+    "strategy": {
+      "name": "strategy",
+      "start": "2018-01-02",
+      "end": "2022-12-30",
+      "trading_days": 1215,
+      "total_return": 0.18026521200930312,
+      "cagr": 0.035002505312133225,
+      "max_drawdown": -0.15700932238094845,
+      "max_dd_peak": "2020-01-13",
+      "max_dd_trough": "2020-03-23",
+      "sharpe": 0.19416309110515587,
+      "annual_vol": 0.0999408311527758,
+      "calmar": 0.22293265636296025
+    },
+    "benchmark": {
+      "name": "benchmark",
+      "start": "2018-01-02",
+      "end": "2022-12-30",
+      "trading_days": 1215,
+      "total_return": -0.05278905905954889,
+      "cagr": -0.011194557126153248,
+      "max_drawdown": -0.39585586081973656,
+      "max_dd_peak": "2021-02-10",
+      "max_dd_trough": "2022-10-31",
+      "sharpe": -0.04750678899736315,
+      "annual_vol": 0.20683204647957681,
+      "calmar": -0.028279377000940718
+    },
+    "excess_total": 0.23305427106885201,
+    "excess_cagr": 0.046197062438286474,
+    "information_ratio": 0.17611059937485812,
+    "win_rate_daily": 0.4917627677100494
+  },
+  "out_sample": {
+    "strategy": {
+      "name": "strategy",
+      "start": "2023-01-03",
+      "end": "2026-11-27",
+      "trading_days": 945,
+      "total_return": 0.048475674197339336,
+      "cagr": 0.012716851049654032,
+      "max_drawdown": -0.10046559130640165,
+      "max_dd_peak": "2026-01-06",
+      "max_dd_trough": "2026-06-26",
+      "sharpe": -0.08303037290427517,
+      "annual_vol": 0.06403870378045932,
+      "calmar": 0.12657916889047083
+    },
+    "benchmark": {
+      "name": "benchmark",
+      "start": "2023-01-03",
+      "end": "2026-11-27",
+      "trading_days": 945,
+      "total_return": 0.04505259908948278,
+      "cagr": 0.011833171070704918,
+      "max_drawdown": -0.2480393206945387,
+      "max_dd_peak": "2023-01-30",
+      "max_dd_trough": "2024-09-13",
+      "sharpe": 0.03998761948476198,
+      "annual_vol": 0.17475542860432047,
+      "calmar": 0.04770683550322051
+    },
+    "excess_total": 0.0034230751078565547,
+    "excess_cagr": 0.0008836799789491145,
+    "information_ratio": -0.07715416088496094,
+    "win_rate_daily": 0.5201271186440678
+  },
+  "yearly": [
+    {
+      "year": 2018,
+      "strategy": 0.024462161131147298,
+      "benchmark": -0.263431521260459,
+      "excess": 0.2878936823916063
+    },
+    {
+      "year": 2019,
+      "strategy": 0.12316452971044334,
+      "benchmark": 0.37953353044579297,
+      "excess": -0.25636900073534963
+    },
+    {
+      "year": 2020,
+      "strategy": 0.014689662792873426,
+      "benchmark": 0.2550551027878929,
+      "excess": -0.24036543999501947
+    },
+    {
+      "year": 2021,
+      "strategy": 0.03129274076219124,
+      "benchmark": -0.062142634764186466,
+      "excess": 0.0934353755263777
+    },
+    {
+      "year": 2022,
+      "strategy": -0.03297808540461211,
+      "benchmark": -0.2127265000193177,
+      "excess": 0.1797484146147056
+    },
+    {
+      "year": 2023,
+      "strategy": 0.044564545481214024,
+      "benchmark": -0.11749016178399652,
+      "excess": 0.16205470726521054
+    },
+    {
+      "year": 2024,
+      "strategy": 0.042633337765437984,
+      "benchmark": 0.16199152479808632,
+      "excess": -0.11935818703264833
+    },
+    {
+      "year": 2025,
+      "strategy": 0.002607203063888841,
+      "benchmark": 0.21189927756255877,
+      "excess": -0.20929207449866993
+    },
+    {
+      "year": 2026,
+      "strategy": -0.03510523665199583,
+      "benchmark": -0.13877166021938414,
+      "excess": 0.10366642356738831
+    }
+  ],
+  "trades": {
+    "n_trades": 1654,
+    "n_buy": 863,
+    "n_sell": 791,
+    "n_stop_loss": 0,
+    "total_fee": 26822.63,
+    "fee_pct_of_capital": 0.0268,
+    "turnover_multiple": 49.16,
+    "win_rate": 0.5461,
+    "avg_win": 1818.39,
+    "avg_loss": -1857.45,
+    "avg_turnover_per_rebalance": 0.284,
+    "n_rebalances": 108
+  },
+  "settings": {
+    "initial_capital": 1000000.0,
+    "start": "2018-01-01",
+    "end": "2026-11-28",
+    "in_sample": [
+      "2018-01-01",
+      "2022-12-31"
+    ],
+    "out_sample": [
+      "2023-01-01",
+      "2026-11-28"
+    ],
+    "top_n": 30,
+    "rebalance_days": 20,
+    "stop_loss": null,
+    "cost": {
+      "commission": 0.00025,
+      "min_commission": 5.0,
+      "stamp_duty": 0.0005,
+      "transfer_fee": 1e-05,
+      "slippage": 0.001,
+      "lot_size": 100
+    },
+    "factors": {
+      "momentum": 0.0,
+      "low_vol": 0.5,
+      "value": 0.0,
+      "reversal": 0.0,
+      "mom_short": 20,
+      "mom_long": 60,
+      "vol_window": 60,
+      "reversal_window": 20,
+      "turnover": 0.5,
+      "turnover_window": 20,
+      "winsorize": 0.01
+    },
+    "timing": {
+      "enabled": true,
+      "benchmark": "sh.000300",
+      "ma_window": 60,
+      "require_ma_up": true,
+      "ma_slope_lag": 5,
+      "exposure_on": 1.0,
+      "exposure_off": 0.0
+    },
+    "universe": {
+      "pool": "liquidity_top",
+      "pool_size": 300,
+      "liquidity_window": 60,
+      "min_history_days": 250,
+      "min_avg_amount": 30000000,
+      "exclude_st": true,
+      "max_weight": 0.08
+    }
+  }
+}
