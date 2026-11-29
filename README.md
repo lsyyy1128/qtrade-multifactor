@@ -55,7 +55,8 @@ python run_backtest.py --config configs/base.json
 python run_backtest.py --grid                 # 先做样本内参数网格寻优，再跑最终版本
 python scripts/experiments.py                 # 策略/参数对照实验（只输出样本内指标）
 python scripts/factor_report.py               # 因子 Rank IC / 分组收益检验
-python scripts/verify_engine.py               # 引擎自检（向量化复算 + 未来函数检查）
+python scripts/verify_engine.py               # 引擎自检（未来函数截断检验 + 随机对照 + 向量化复算）
+python scripts/md_to_docx.py                  # 把 docs/*.md 转成 Word（给成员 3 并报告用）
 ```
 
 ## 3. 系统架构（四层分离）
@@ -159,5 +160,5 @@ quant-multifactor/
 │  └─ cli.py
 ├─ data/                      # raw（抓取产物）/ processed（面板缓存，均不入库）
 ├─ output/                    # 回测产物（不入库）
-└─ docs/                      # 策略规则卡、回测配置说明、策略章节初稿
+└─ docs/                      # 策略规则卡、回测配置说明、策略章节初稿、工作计划（各含 .md 与 .docx）
 ```

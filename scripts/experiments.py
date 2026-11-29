@@ -32,24 +32,24 @@ def variant(base: Config, name: str, **overrides) -> Config:
 
 
 EXPERIMENTS: list[tuple[str, dict]] = [
-    ("A_基准设定", {}),
+    ("A_最终版本", {}),
     ("B_关闭择时", {"timing__enabled": False}),
-    ("C_关闭止损", {"strategy__stop_loss": None}),
-    ("D_择时MA120", {"timing__ma_window": 120}),
-    ("E_择时MA200", {"timing__ma_window": 200}),
-    ("F_持仓10只", {"strategy__top_n": 10}),
-    ("G_持仓30只", {"strategy__top_n": 30}),
-    ("H_双周调仓", {"strategy__rebalance_days": 10}),
-    ("I_纯动量", {"factor__low_vol": 0.0, "factor__value": 0.0, "factor__momentum": 1.0}),
-    ("J_纯低波", {"factor__momentum": 0.0, "factor__value": 0.0, "factor__low_vol": 1.0}),
-    ("K_纯价值", {"factor__momentum": 0.0, "factor__low_vol": 0.0, "factor__value": 1.0}),
-    ("L_无成本", {"cost__commission": 0.0, "cost__stamp_duty": 0.0,
+    ("C_开启12%止损", {"strategy__stop_loss": -0.12}),
+    ("D_40日调仓", {"strategy__rebalance_days": 40}),
+    ("E_只留低换手", {"factor__low_vol": 0.0, "factor__turnover": 1.0}),
+    ("F_只留低波动", {"factor__turnover": 0.0, "factor__low_vol": 1.0}),
+    ("G_加入反转因子", {"factor__reversal": 0.25, "factor__turnover": 0.375, "factor__low_vol": 0.375}),
+    ("H_持仓10只", {"strategy__top_n": 10}),
+    ("I_持仓20只", {"strategy__top_n": 20}),
+    ("J_持仓50只", {"strategy__top_n": 50}),
+    ("K_股票池600", {"universe__pool_size": 600}),
+    ("L_零成本", {"cost__commission": 0.0, "cost__stamp_duty": 0.0,
                   "cost__transfer_fee": 0.0, "cost__slippage": 0.0}),
 ]
 
 
 def main() -> int:
-    base = Config.load(ROOT / "configs" / "base.json")
+    base = Config.load(ROOT / "configs" / "final.json")
     rows = []
     for name, ov in EXPERIMENTS:
         cfg = variant(base, name, **ov)
