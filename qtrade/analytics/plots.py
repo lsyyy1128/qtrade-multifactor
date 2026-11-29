@@ -29,20 +29,20 @@ C_FILL = "#F2F4F7"
 
 
 def _switch_points(rebalance_log, up: bool = True) -> list[pd.Timestamp]:
-    """择时目标仓位 0 → 有仓（买点）/ 有仓 → 0（卖点）的日期（取调仓决策日）。"""
+    """择时目标仓位 0 → 有仓（买点）/ 有仓 → 0（卖点）的日期（取调仓决策日）。
+
+    注意：布尔 Series 的 shift 会退化成 object/float（True → 1.0），
+    直接做 ``~`` / ``&`` 会得到错误计数，这里统一转成 numpy bool 再比较。
+    """
     if rebalance_log is None or rebalance_log.empty or "target_exposure" not in rebalance_log:
         return []
-    log = rebalance_log.dropna(subset=["target_exposure"]).copy()
-    state = pd.to_numeric(log["target_exposure"], errors="coerce").fillna(0) > 0.05
-    prev = state.shift(1).fillna(False)
+    log = rebalance_log.dropna(subset=["target_exposure"])
+    state = (pd.to_numeric(log["target_exposure"], errors="coerce").fillna(0) > 0.05).to_numpy()
+    if len(state) == 0:
+        return []
+    prev = np.r_[False, state[:-1]]
     hits = (state & ~prev) if up else (~state & prev)
-    dates = pd.to_datetime(log.loc[hits, "decision_date"]).tolist()
-    # 合并相邻 5 个交易日内的重复信号，避免来回抖动把图刷满
-    out: list[pd.Timestamp] = []
-    for d in dates:
-        if not out or (d - out[-1]).days > 10:
-            out.append(d)
-    return out
+    return pd.to_datetime(log["decision_date"]).to_numpy()[hits].tolist()
 
 
 def plot_nav(result, cfg, out_dir: str | Path) -> Path:

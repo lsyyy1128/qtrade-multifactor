@@ -22,6 +22,7 @@ from docx.shared import Pt, RGBColor, Cm
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 DEFAULT = ["策略规则卡.md", "策略章节初稿.md", "成员1工作计划与交付清单.md",
+           "回测配置说明.md", "项目实施与技术报告.md",
            "回测配置说明.md"]
 
 
@@ -159,6 +160,24 @@ def convert(md_path: Path) -> Path:
             p.paragraph_format.left_indent = Cm(0.6 + 0.5 * indent)
             p.paragraph_format.space_after = Pt(2)
             _add_rich_text(p, m.group(3))
+            i += 1
+            continue
+
+        # 图片：![说明](相对路径)
+        m = re.match(r"^!\[(.*?)\]\((.+?)\)\s*$", line)
+        if m:
+            cap, rel = m.group(1), m.group(2)
+            img = (md_path.parent / rel).resolve()
+            if img.exists():
+                p_img = doc.add_paragraph()
+                p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p_img.add_run().add_picture(str(img), width=Cm(15.2))
+                if cap:
+                    p_cap = doc.add_paragraph()
+                    p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    r = p_cap.add_run(cap)
+                    _set_cn_font(r, size=9, color=RGBColor(0x66, 0x66, 0x66))
+                    p_cap.paragraph_format.space_after = Pt(10)
             i += 1
             continue
 

@@ -34,7 +34,7 @@ pip install -r requirements.txt
 python scripts/download_data.py
 
 # 2) 跑回测（约 1-2 分钟，输出到 output/）
-python run_backtest.py --config configs/base.json
+python run_backtest.py --config configs/final.json   # 复现本 README 报告的数字
 ```
 
 输出文件：
@@ -94,9 +94,9 @@ python scripts/md_to_docx.py                  # 把 docs/*.md 转成 Word（给�
 | 持仓数量 | 30 只，等权，单票权重上限 8% |
 | 因子 | 低换手（20 日均换手率取负，权重 0.5）、低波动（60 日波动率取负，权重 0.5） |
 | 因子筛选 | 样本内 Rank IC / IC_IR 检验后入池，IC_IR > 0.4 才保留（见 `output/factor_ic.csv`） |
-| 因子处理 | 横截面 1% 缩尾 → 标准化 → 加权求和 → 取综合得分前 20 |
+| 因子处理 | 横截面 1% 缩尾 → 标准化 → 加权求和 → 取综合得分前 30 |
 | 择时 | 沪深 300 收盘价 > MA60 且 MA60 向上 → 满仓；否则空仓（现金） |
-| 止损 | 关闭（实测 -12% 止损降低年化 2.4pct，见 `docs/策略章节初稿.md` 1.5） |
+| 止损 | 关闭（实测 -12% 止损把样本内年化从 3.50% 压到 1.56%，回撤几乎不变，见 `docs/策略章节初稿.md` 1.5） |
 | 交易成本 | 佣金 0.025%（最低 5 元）、印花税 0.05%（卖出）、过户费 0.001%、滑点 0.1%（单边） |
 | 不可成交 | 停牌（当日无 K 线）、涨停（+9.5% 以上）不买入，跌停（-9.5% 以下）不卖出 |
 | 样本划分 | 样本内 2018-01-01 ~ 2022-12-31（用于定参数）；样本外 2023-01-01 ~ 2026-11-28（只跑一次） |
@@ -148,7 +148,7 @@ python scripts/md_to_docx.py                  # 把 docs/*.md 转成 Word（给�
 quant-multifactor/
 ├─ run_backtest.py            # 一条命令入口
 ├─ requirements.txt
-├─ configs/                   # base.json / best.json（寻优结果）
+├─ configs/                   # final.json（最终版本）/ best.json（寻优结果）/ base.json（早期基线）
 ├─ scripts/                   # 数据抓取、因子检验、对照实验、引擎自检
 ├─ qtrade/
 │  ├─ config.py
@@ -159,6 +159,6 @@ quant-multifactor/
 │  ├─ analytics/{metrics.py,plots.py,report.py,factor_test.py}
 │  └─ cli.py
 ├─ data/                      # raw（抓取产物）/ processed（面板缓存，均不入库）
-├─ output/                    # 回测产物（不入库）
+├─ output/                    # 回测产物（保留入库，作为结果证据）
 └─ docs/                      # 策略规则卡、回测配置说明、策略章节初稿、工作计划（各含 .md 与 .docx）
 ```

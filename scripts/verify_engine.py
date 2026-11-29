@@ -76,7 +76,7 @@ def test_random_control(market, cfg) -> None:
     res = BacktestEngine(market, RandomStrategy(market, cfg), cfg).run()
     bench = res.bench_nav
     print(f"  随机组合：累计 {res.nav.iloc[-1] - 1:+.2%}，基准 {bench.iloc[-1] - 1:+.2%}，"
-          f"最大回撤 {res.nav.div(res.nav.cummax()).min() - 0:+.2%}")
+          f"最大回撤 {(res.nav / res.nav.cummax() - 1).min():+.2%}")
 
 
 def test_vectorized(market, cfg) -> None:

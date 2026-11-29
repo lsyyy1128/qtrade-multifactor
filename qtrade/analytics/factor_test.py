@@ -28,7 +28,10 @@ def build_all_panels(market: Market, cfg: Config) -> dict[str, pd.DataFrame]:
     panels["reversal_20"] = reversal(close, 20)
     panels["momentum_120"] = momentum(close, 120)
     panels["vol_60"] = volatility(close, 60)
-    panels["low_turnover"] = panels["turnover"]
+    # "low_turnover" 与 "turnover"（负向）是同一个因子的两种写法，只保留可读性更好的名字，
+    # 否则 IC 表里会出现两行完全相同的记录、出图时同一位置叠两根柱。
+    panels["low_turnover"] = panels.pop("turnover")   # 原名 turnover 实为"低换手"，仅改名
+    panels.pop("reversal", None)          # 与 reversal_20 重复
     return panels
 
 

@@ -148,6 +148,10 @@ class BacktestEngine:
 
         idx = pd.DatetimeIndex(sorted(nav_rec))
         nav = pd.Series([nav_rec[d] for d in idx], index=idx)
+        # 起点严格归一化为 1.0：首个交易日建仓后按收盘估值会产生极小偏离，
+        # 统一除以首日净值，保证策略与基准同一起点（作业硬性要求）。
+        if len(nav) and nav.iloc[0] > 0:
+            nav = nav / nav.iloc[0]
         bench_nav = (bench_close.reindex(idx) / bench_base).rename("bench")
         trades_df = pd.DataFrame(self._trades)
         rebal_df = pd.DataFrame(rebal_rows)

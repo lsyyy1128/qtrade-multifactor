@@ -40,11 +40,13 @@ def main() -> int:
     print(ic.to_string(index=False))
 
     # 只保留经济含义清晰的因子名，便于出图
-    keep = ic[~ic["factor"].isin(["reversal", "turnover", "low_turnover", "value", "earnings_yield", "bp"])]
+    keep = ic[~ic["factor"].isin(["reversal", "turnover", "value", "earnings_yield", "bp"])]
     fig, ax = plt.subplots(figsize=(8.6, 4.0))
     colors = ["#C0392B" if v > 0 else "#1E8449" for v in keep["ic_mean"]]
     ax.barh(keep["factor"], keep["ic_mean"], color=colors)
     ax.axvline(0, color="#7F8C8D", lw=0.8)
+    # 左右各留出标签空间，避免数值标注压到 Y 轴刻度文字上
+    ax.set_xlim(keep["ic_mean"].min() - 0.05, keep["ic_mean"].max() + 0.05)
     ax.set_xlabel("Rank IC 均值（20 日持有期）")
     ax.set_title("因子有效性：样本内 Rank IC", fontsize=12, fontweight="bold")
     for y, (v, t) in enumerate(zip(keep["ic_mean"], keep["t_stat"])):
@@ -59,7 +61,7 @@ def main() -> int:
     from qtrade.analytics.factor_test import build_all_panels
     panels = build_all_panels(market, cfg)
     rows = []
-    for name in ("turnover", "low_vol"):
+    for name in ("low_turnover", "low_vol"):
         q = quantile_returns(market, cfg, panels[name], name)
         rows.append(q)
         print(f"\n{name} 分组平均 20 日收益：")

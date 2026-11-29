@@ -99,12 +99,12 @@ def build_report(stats: dict, figures: dict, out_dir: str | Path) -> Path:
 
 | 项 | 取值 |
 |---|---|
-| 股票池 | 沪深 300 成分股（当前成分，见“局限”） |
+| 股票池 | 全 A 股，每期按 {st['universe']['liquidity_window']} 日日均成交额取前 {st['universe']['pool_size']} 名（动态，非固定成分） |
 | 调仓频率 | 每 {st['rebalance_days']} 个交易日 |
-| 持仓只数 | {st['top_n']} |
+| 持仓只数 | {st['top_n']}（等权，单票上限 {_pct(st['universe']['max_weight'], 0)}） |
 | 个股止损 | {_pct(st['stop_loss']) if st['stop_loss'] is not None else '关闭'} |
-| 因子权重 | 动量 {st['factors']['momentum']} / 低波 {st['factors']['low_vol']} / 价值 {st['factors']['value']} |
-| 择时 | 沪深300 收盘价 vs MA{st['timing']['ma_window']}，向下时空仓 |
+| 因子权重 | 低换手 {st['factors'].get('turnover', 0)} / 低波动 {st['factors']['low_vol']} / 动量 {st['factors']['momentum']} / 反转 {st['factors'].get('reversal', 0)} / 价值 {st['factors']['value']} |
+| 择时 | 沪深300 收盘价 vs MA{st['timing']['ma_window']}{'，且均线上行' if st['timing'].get('require_ma_up') else ''}，否则空仓 |
 | 初始资金 | {st['initial_capital']:,.0f} 元 |
 | 佣金 / 印花税 / 过户费 | {st['cost']['commission']:.5f} / {st['cost']['stamp_duty']:.5f} / {st['cost']['transfer_fee']:.5f} |
 | 滑点 | {st['cost']['slippage']:.4f}（单边） |
@@ -112,12 +112,13 @@ def build_report(stats: dict, figures: dict, out_dir: str | Path) -> Path:
 
 ## 六、已知局限（答辩必说）
 
-1. **幸存者偏差**：股票池取的是“当前”沪深 300 成分股，历史上被调出或退市的股票未纳入，
-   策略表现偏乐观；改进方向是接入历史成分股快照。
-2. **停牌与 ST 的近似处理**：免费接口未提供逐日停牌状态与 ST 标记，本版以“当日无 K 线即视为不可交易”近似，
-   ST 未单独剔除。
+1. **幸存者偏差（已从源头消除）**：股票池不是“当前沪深 300 成分”，而是每期按当期成交额重新排序取前 300，
+   历史上被调出、退市的股票仍可能入选，因此不构成幸存者偏差；代价是池子随市场风格漂移，成分不稳定。
+2. **停牌与 ST 的近似处理**：以“当日无 K 线即视为不可交易”近似停牌；ST 用当日名称前缀近似剔除，
+   无法还原历史 ST 状态切换的准确日期。
 3. **基准为价格指数**：沪深 300 采用价格指数而非全收益指数，未计入分红，基准略被低估。
-4. **因子集中于量价与估值**：未纳入财务质量、分析师预期等数据。
+4. **因子集中于量价**：仅使用换手率与波动率两个价量因子，未纳入财务质量、估值、分析师预期等数据，
+   因此策略本质上赚的是“低关注度 + 低波动”的风险溢价，与基本面无关。
 5. **参数与样本**：参数由样本内网格搜索确定，样本外仅用于检验；样本外区间较短（约 3 年），
    统计显著性有限。
 """
