@@ -906,7 +906,7 @@ def postprocess(path: Path) -> None:
 def main() -> int:
     d = load()
     md = DOCS / "总交付报告.md"
-    md.write_text(build(d), encoding="utf-8")
+    md.write_text(build(d), encoding="utf-8", newline="\n")   # 强制 LF，与 .gitattributes 一致
     print(f"已生成 Markdown：{md}")
 
     docx = convert(md)
