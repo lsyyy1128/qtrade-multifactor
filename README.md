@@ -26,14 +26,20 @@
 
 ## 2. 快速开始（一条命令复现）
 
+仓库公开，直接 clone：**https://github.com/lsyyy1128/qtrade-multifactor**
+
 ```bash
-# 0) 环境：Python >= 3.10
+# 0) 拿到代码
+git clone https://github.com/lsyyy1128/qtrade-multifactor.git
+cd qtrade-multifactor
+
+# 1) 环境：Python >= 3.10
 pip install -r requirements.txt
 
-# 1) 抓数据（约 5-8 分钟，抓完冻结在 data/raw，之后回测不再联网）
+# 2) 抓数据（约 5-8 分钟，抓完冻结在 data/raw，之后回测不再联网）
 python scripts/download_data.py
 
-# 2) 跑回测（约 1-2 分钟，输出到 output/）
+# 3) 跑回测（约 1-2 分钟，输出到 output/）
 python run_backtest.py --config configs/final.json   # 复现本 README 报告的数字
 ```
 
