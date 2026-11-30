@@ -1,0 +1,131 @@
+{
+  "scale": {
+    "n_codes": 5040,
+    "n_days": 2892,
+    "n_cells": 14575680,
+    "date_start": "2015-01-05",
+    "date_end": "2026-11-27",
+    "backtest_days": 2160
+  },
+  "coverage": {
+    "overall": 0.7367,
+    "backtest": 0.8276,
+    "no_kline_cells": 3837744
+  },
+  "field_coverage": {
+    "open": 0.7367,
+    "amount": 0.7367,
+    "turn": 0.7367,
+    "pct_chg": 0.7367,
+    "pe_ttm": 0.0412,
+    "pb_mrq": 0.0412,
+    "tradestatus": 1.0,
+    "is_st": 1.0
+  },
+  "status_flags": {
+    "tradestatus_values": [
+      1.0,
+      0.0
+    ],
+    "tradestatus_zero_cells": 3837744,
+    "is_st_values": [
+      0.0
+    ],
+    "is_st_nonzero_cells": 0
+  },
+  "anomalies": {
+    "close_nonpositive_cells": 74,
+    "pct_chg_max": 3400.0,
+    "pct_chg_min": -1833.33,
+    "pct_chg_abs_gt100": 715
+  },
+  "per_code_valid_days": {
+    "min": 63,
+    "p25": 1417.75,
+    "median": 2455.0,
+    "p75": 2822.0,
+    "max": 2892,
+    "lt_250": 69
+  },
+  "by_year": [
+    {
+      "year": 2015,
+      "trading_days": 244,
+      "avg_covered": 2055.2,
+      "cover_ratio": 0.4078
+    },
+    {
+      "year": 2016,
+      "trading_days": 244,
+      "avg_covered": 2309.1,
+      "cover_ratio": 0.4582
+    },
+    {
+      "year": 2017,
+      "trading_days": 244,
+      "avg_covered": 2718.1,
+      "cover_ratio": 0.5393
+    },
+    {
+      "year": 2018,
+      "trading_days": 243,
+      "avg_covered": 3020.5,
+      "cover_ratio": 0.5993
+    },
+    {
+      "year": 2019,
+      "trading_days": 244,
+      "avg_covered": 3251.4,
+      "cover_ratio": 0.6451
+    },
+    {
+      "year": 2020,
+      "trading_days": 243,
+      "avg_covered": 3524.7,
+      "cover_ratio": 0.6993
+    },
+    {
+      "year": 2021,
+      "trading_days": 243,
+      "avg_covered": 3995.8,
+      "cover_ratio": 0.7928
+    },
+    {
+      "year": 2022,
+      "trading_days": 242,
+      "avg_covered": 4397.7,
+      "cover_ratio": 0.8726
+    },
+    {
+      "year": 2023,
+      "trading_days": 242,
+      "avg_covered": 4697.6,
+      "cover_ratio": 0.9321
+    },
+    {
+      "year": 2024,
+      "trading_days": 242,
+      "avg_covered": 4841.2,
+      "cover_ratio": 0.9606
+    },
+    {
+      "year": 2025,
+      "trading_days": 243,
+      "avg_covered": 4914.6,
+      "cover_ratio": 0.9751
+    },
+    {
+      "year": 2026,
+      "trading_days": 218,
+      "avg_covered": 4991.4,
+      "cover_ratio": 0.9904
+    }
+  ],
+  "benchmark": {
+    "columns": [
+      "sh.000300",
+      "sh.000905"
+    ],
+    "rows_valid": 2892
+  }
+}

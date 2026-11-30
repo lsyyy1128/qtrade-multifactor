@@ -54,6 +54,7 @@ python run_backtest.py --config configs/final.json   # 复现本 README 报告�
 | `output/nav_compare.png` | 归一化净值对比图（含样本内/外分段、择时买卖点） |
 | `output/drawdown.png` `annual_returns.png` `excess_return.png` | 回撤、分年度收益、超额净值 |
 | `output/report.md` | 自动生成的结果报告（指标表 + 图表 + 设置 + 局限） |
+| `output/data_quality.json` | 数据质量统计（规模 / 覆盖率 / 逐年覆盖 / 异常 / 缺陷），数据说明报告的证据 |
 
 其他命令：
 
@@ -62,6 +63,7 @@ python run_backtest.py --grid                 # 先做样本内参数网格寻�
 python scripts/experiments.py                 # 策略/参数对照实验（只输出样本内指标）
 python scripts/factor_report.py               # 因子 Rank IC / 分组收益检验
 python scripts/verify_engine.py               # 引擎自检（未来函数截断检验 + 随机对照 + 向量化复算）
+python scripts/data_quality.py                # 数据质量统计（《数据说明与数据质量报告》的数字来源）
 python scripts/md_to_docx.py                  # 把 docs/*.md 转成 Word（给成员 3 并报告用）
 ```
 
@@ -166,5 +168,5 @@ quant-multifactor/
 │  └─ cli.py
 ├─ data/                      # raw（抓取产物）/ processed（面板缓存，均不入库）
 ├─ output/                    # 回测产物（保留入库，作为结果证据）
-└─ docs/                      # 策略规则卡、回测配置说明、策略章节初稿、工作计划（各含 .md 与 .docx）
+└─ docs/                      # 数据说明与数据质量报告、策略规则卡、回测配置说明、策略章节初稿、工作计划、总交付报告（各含 .md 与 .docx）
 ```
