@@ -130,7 +130,7 @@ def main() -> int:
     info = collect(Path(args.data_dir))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+    out.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
 
     s, c, f, a = info["scale"], info["coverage"], info["field_coverage"], info["anomalies"]
     print(f"股票数      : {s['n_codes']:,}")
