@@ -16,14 +16,23 @@ from pathlib import Path
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor, Cm
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 DEFAULT = ["策略规则卡.md", "策略章节初稿.md", "成员1工作计划与交付清单.md",
-           "回测配置说明.md", "项目实施与技术报告.md",
-           "回测配置说明.md"]
+           "回测配置说明.md", "项目实施与技术报告.md", "代码交付清单.md",
+           "数据说明与数据质量报告.md"]
+# 总交付报告由 build_master_report.py 生成（内容随指标动态拼装），不在此转换
+
+# 标题样式：(字号, 颜色, 段前, 段后)，对应 Markdown 的 ## / ### / ####
+HEADING_SPEC = {
+    1: (16.0, RGBColor(0x1F, 0x3B, 0x57), 14, 6),
+    2: (13.0, RGBColor(0x1F, 0x3B, 0x57), 10, 4),
+    3: (11.5, RGBColor(0x33, 0x33, 0x33), 8, 3),
+}
 
 
 def _set_cn_font(run, name: str = "微软雅黑", size: float | None = None,
@@ -55,17 +64,87 @@ def _add_rich_text(par, text: str, size: float = 10.5):
             _set_cn_font(r, size=size)
 
 
+def _setup_page(doc) -> None:
+    """A4 纸 + 常规页边距（Word 默认模板是 Letter，国内交付须改 A4）。"""
+    for sec in doc.sections:
+        sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
+        sec.left_margin = sec.right_margin = Cm(2.3)
+        sec.top_margin, sec.bottom_margin = Cm(2.3), Cm(2.0)
+
+
+def _setup_heading_styles(doc) -> None:
+    """把 Heading 1/2/3 建成真实样式，Word 导航窗格与目录域才能识别章节。"""
+    for lvl, (size, color, before, after) in HEADING_SPEC.items():
+        st = doc.styles[f"Heading {lvl}"]
+        st.font.name = "微软雅黑"
+        st.font.size = Pt(size)
+        st.font.bold = True
+        st.font.color.rgb = color
+        rpr = st.element.get_or_add_rPr()
+        rf = rpr.find(qn("w:rFonts"))
+        if rf is None:
+            rf = OxmlElement("w:rFonts")
+            rpr.append(rf)
+        for attr in ("w:ascii", "w:hAnsi", "w:eastAsia"):
+            rf.set(qn(attr), "微软雅黑")
+        st.paragraph_format.space_before = Pt(before)
+        st.paragraph_format.space_after = Pt(after)
+        st.paragraph_format.keep_with_next = True
+
+
+def _field_run(par, code: str, size: float = 9) -> None:
+    """插入一个 Word 域（PAGE / NUMPAGES）。"""
+    run = par.add_run()
+    begin = OxmlElement("w:fldChar")
+    begin.set(qn("w:fldCharType"), "begin")
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = f" {code} "
+    sep = OxmlElement("w:fldChar")
+    sep.set(qn("w:fldCharType"), "separate")
+    text = OxmlElement("w:t")
+    text.text = "1"
+    end = OxmlElement("w:fldChar")
+    end.set(qn("w:fldCharType"), "end")
+    for node in (begin, instr, sep, text, end):
+        run._r.append(node)
+    _set_cn_font(run, size=size)
+
+
+def add_page_number(doc, prefix: str = "第 ", mid: str = " 页 / 共 ", suffix: str = " 页") -> None:
+    """页脚居中页码：第 X 页 / 共 Y 页（幂等，可重复调用）。"""
+    for sec in doc.sections:
+        foot = sec.footer.paragraphs[0]
+        for r in list(foot.runs):
+            r._r.getparent().remove(r._r)
+        foot.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        _set_cn_font(foot.add_run(prefix), size=9)
+        _field_run(foot, "PAGE")
+        _set_cn_font(foot.add_run(mid), size=9)
+        _field_run(foot, "NUMPAGES")
+        _set_cn_font(foot.add_run(suffix), size=9)
+
+
+def _repeat_header(table) -> None:
+    """表头行设为跨页重复（长表翻页后仍能看懂列含义）。"""
+    tr = table.rows[0]._tr
+    trPr = tr.get_or_add_trPr()
+    if trPr.find(qn("w:tblHeader")) is None:
+        trPr.append(OxmlElement("w:tblHeader"))
+
+
 def convert(md_path: Path) -> Path:
     lines = md_path.read_text(encoding="utf-8").splitlines()
     doc = Document()
-    sec = doc.sections[0]
-    sec.left_margin = sec.right_margin = Cm(2.4)
+    _setup_page(doc)
 
     style = doc.styles["Normal"]
     style.font.name = "微软雅黑"
     style.font.size = Pt(10.5)
+    _setup_heading_styles(doc)
 
     title_done = False
+    fig_no = 0
     i = 0
     while i < len(lines):
         line = lines[i].rstrip()
@@ -107,6 +186,7 @@ def convert(md_path: Path) -> Path:
                 for j in range(min(len(row), len(header))):
                     cells[j].text = ""
                     _add_rich_text(cells[j].paragraphs[0], row[j], size=9)
+            _repeat_header(table)
             doc.add_paragraph().paragraph_format.space_after = Pt(2)
             continue
 
@@ -123,13 +203,12 @@ def convert(md_path: Path) -> Path:
                 p.paragraph_format.space_after = Pt(10)
                 title_done = True
             else:
-                p = doc.add_paragraph()
-                sizes = {2: 14.5, 3: 12.5, 4: 11.5}
+                # ## -> Heading 1，### -> Heading 2，#### -> Heading 3
+                hlevel = min(3, max(1, level - 1))
+                p = doc.add_paragraph(style=f"Heading {hlevel}")
+                size, color, _, _ = HEADING_SPEC[hlevel]
                 r = p.add_run(text)
-                _set_cn_font(r, size=sizes.get(level, 11), bold=True,
-                             color=RGBColor(0x1F, 0x3B, 0x57) if level <= 3 else None)
-                p.paragraph_format.space_before = Pt(12 if level == 2 else 8)
-                p.paragraph_format.space_after = Pt(5)
+                _set_cn_font(r, size=size, bold=True, color=color)
             i += 1
             continue
 
@@ -173,9 +252,15 @@ def convert(md_path: Path) -> Path:
                 p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p_img.add_run().add_picture(str(img), width=Cm(15.2))
                 if cap:
+                    # 图片自动编号：题注已自带“图 N”的保持原样，否则补编号
+                    if re.match(r"^图\s*\d", cap):
+                        label = cap
+                    else:
+                        fig_no += 1
+                        label = f"图 {fig_no}　{cap}"
                     p_cap = doc.add_paragraph()
                     p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                    r = p_cap.add_run(cap)
+                    r = p_cap.add_run(label)
                     _set_cn_font(r, size=9, color=RGBColor(0x66, 0x66, 0x66))
                     p_cap.paragraph_format.space_after = Pt(10)
             i += 1
@@ -191,6 +276,7 @@ def convert(md_path: Path) -> Path:
         _add_rich_text(p, line)
         i += 1
 
+    add_page_number(doc)
     out = md_path.with_suffix(".docx")
     doc.save(out)
     return out

@@ -24,7 +24,7 @@ from docx.shared import Cm, Pt
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.md_to_docx import convert  # noqa: E402
+from scripts.md_to_docx import add_page_number, convert  # noqa: E402
 
 OUT = ROOT / "output"
 DOCS = ROOT / "docs"
@@ -714,11 +714,15 @@ def build(d: dict) -> str:
     A("")
     A("### 11.1 产物清单")
     A("")
+    n_qt = len(list((ROOT / "qtrade").rglob("*.py")))
+    n_sh = len(list((ROOT / "scripts").glob("*.py")))
+    n_doc = len(list((ROOT / "docs").glob("*.md")))
+    n_fig = len(list((ROOT / "output").glob("*.png")))
     A(table(
         ["类别", "文件", "内容"],
         [
-            ["代码", "`qtrade/`（17 个文件）", "数据接入 / 因子 / 信号 / 引擎 / 指标 / 绘图 / 报告"],
-            ["代码", "`scripts/`（6 个文件）", "数据抓取、价格缩放、自检、因子报告、对照实验、文档转换"],
+            ["代码", f"`qtrade/`（{n_qt} 个文件）", "数据接入 / 因子 / 信号 / 引擎 / 指标 / 绘图 / 报告"],
+            ["代码", f"`scripts/`（{n_sh} 个文件）", "数据抓取、价格缩放、数据质量、自检、因子报告、对照实验、文档转换"],
             ["入口", "`run_backtest.py`", "一条命令跑完整回测"],
             ["配置", "`configs/final.json`", "★最终版本配置（本文数字的唯一口径）"],
             ["结果", "`output/nav.csv`", "2160 个交易日的净值、仓位、回撤"],
@@ -728,8 +732,8 @@ def build(d: dict) -> str:
             ["结果", "`output/report.md`", "自动生成的结果报告"],
             ["结果", "`output/factor_ic.csv`、`factor_quantiles.csv`", "因子 IC 与分组收益"],
             ["结果", "`output/experiments_is.csv`、`grid_results.csv`", "12 组对照实验与网格寻优"],
-            ["图表", "`output/*.png`（5 张）", "净值、回撤、分年度、超额、因子 IC"],
-            ["文档", "`docs/`（6 份，含 Word）", "技术报告、策略章节、规则卡、配置说明、工作计划、代码清单"],
+            ["图表", f"`output/*.png`（{n_fig} 张）", "净值、回撤、分年度、超额、因子 IC"],
+            ["文档", f"`docs/`（{n_doc} 份，含 Word）", "技术报告、数据说明、策略章节、规则卡、配置说明、工作计划、代码清单、本文"],
         ],
     ))
     A("")
@@ -823,29 +827,39 @@ def build(d: dict) -> str:
     A("")
     A("合计 24 个 Python 文件、2485 行，全部自研，未使用 backtrader / zipline 等回测框架。")
     A("")
+    # 行数在生成时实时统计，避免代码改动后文档里的数字过期
+    _files = [
+        ("qtrade/config.py", "六组配置 dataclass，支持 JSON 序列化"),
+        ("qtrade/data/loader.py", "CSV → 日期×代码矩阵，构造 Market，缓存"),
+        ("qtrade/factors/library.py", "六个因子 + 缩尾 / 标准化 / 加权合成"),
+        ("qtrade/strategy/multifactor.py", "可投资域、动态池、选股、缓冲带、择时"),
+        ("qtrade/engine/broker.py", "费用、整手、现金约束"),
+        ("qtrade/engine/backtest.py", "逐日推进主循环、撮合、估值、记录"),
+        ("qtrade/analytics/metrics.py", "四项必报指标 + 信息比率 / Calmar / 分年度"),
+        ("qtrade/analytics/plots.py", "五张图（净值、回撤、分年度、超额、因子）"),
+        ("qtrade/analytics/report.py", "自动生成 output/report.md"),
+        ("qtrade/analytics/factor_test.py", "Rank IC / IC_IR / 分组收益"),
+        ("qtrade/cli.py", "流程串联、写文件、网格寻优"),
+        ("scripts/download_data.py", "全 A 股清单 + 后复权日线（东财接口不返估值，见数据说明缺陷 3）"),
+        ("scripts/rescale_prices.py", "后复权价格按最新真实价缩放"),
+        ("scripts/data_quality.py", "数据快照质量统计，输出 output/data_quality.json"),
+        ("scripts/verify_engine.py", "截断检验 / 随机对照 / 向量化复算"),
+        ("scripts/factor_report.py", "因子检验报告（csv + 图）"),
+        ("scripts/experiments.py", "12 组对照实验"),
+        ("scripts/md_to_docx.py", "Markdown → Word（A4、标题样式、页码、表头重复）"),
+        ("scripts/build_master_report.py", "生成本文档（读取结果文件自动排版）"),
+        ("run_backtest.py", "命令行入口"),
+    ]
+
+    def _lines(rel: str) -> str:
+        p = ROOT / rel
+        if not p.exists():
+            return "—"
+        return str(len(p.read_text(encoding="utf-8").splitlines()))
+
     A(table(
         ["文件", "行数", "职责"],
-        [
-            ["qtrade/config.py", "134", "六组配置 dataclass，支持 JSON 序列化"],
-            ["qtrade/data/loader.py", "156", "CSV → 日期×代码矩阵，构造 Market，缓存"],
-            ["qtrade/factors/library.py", "124", "六个因子 + 缩尾 / 标准化 / 加权合成"],
-            ["qtrade/strategy/multifactor.py", "157", "可投资域、动态池、选股、缓冲带、择时"],
-            ["qtrade/engine/broker.py", "48", "费用、整手、现金约束"],
-            ["qtrade/engine/backtest.py", "286", "逐日推进主循环、撮合、估值、记录"],
-            ["qtrade/analytics/metrics.py", "134", "四项必报指标 + 信息比率 / Calmar / 分年度"],
-            ["qtrade/analytics/plots.py", "154", "五张图（净值、回撤、分年度、超额、因子）"],
-            ["qtrade/analytics/report.py", "127", "自动生成 output/report.md"],
-            ["qtrade/analytics/factor_test.py", "116", "Rank IC / IC_IR / 分组收益"],
-            ["qtrade/cli.py", "219", "流程串联、写文件、网格寻优"],
-            ["scripts/download_data.py", "194", "全 A 股清单 + 后复权日线 + 估值抓取"],
-            ["scripts/rescale_prices.py", "104", "后复权价格按最新真实价缩放"],
-            ["scripts/verify_engine.py", "129", "截断检验 / 随机对照 / 向量化复算"],
-            ["scripts/factor_report.py", "76", "因子检验报告（csv + 图）"],
-            ["scripts/experiments.py", "86", "12 组对照实验"],
-            ["scripts/md_to_docx.py", "212", "Markdown → Word"],
-            ["scripts/build_master_report.py", "—", "生成本文档（读取结果文件自动排版）"],
-            ["run_backtest.py", "14", "命令行入口"],
-        ],
+        [[f, _lines(f), d] for f, d in _files],
     ))
     A("")
     A("---")
@@ -885,20 +899,7 @@ def postprocess(path: Path) -> None:
         sec.left_margin = sec.right_margin = Cm(2.2)
         sec.top_margin = Cm(2.2)
         sec.bottom_margin = Cm(1.9)
-
-        foot = sec.footer.paragraphs[0]
-        foot.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = foot.add_run("第 ")
-        r.font.size = Pt(9)
-        r.font.name = "微软雅黑"
-        _field(foot, "PAGE")
-        r = foot.add_run(" 页 / 共 ")
-        r.font.size = Pt(9)
-        r.font.name = "微软雅黑"
-        _field(foot, "NUMPAGES")
-        r = foot.add_run(" 页")
-        r.font.size = Pt(9)
-        r.font.name = "微软雅黑"
+    add_page_number(doc)   # 与 md_to_docx 共用同一实现，幂等
     doc.save(path)
 
 
