@@ -1,0 +1,20 @@
+{
+  "source": "Eastmoney public daily K-line API",
+  "snapshot_date": "2026-11-28",
+  "frequency": "daily",
+  "stock_adjustment": "back-adjusted, fqt=2, then scaled to the latest real price",
+  "stock_count": 5040,
+  "trading_day_count": 2892,
+  "date_start": "2015-01-05",
+  "date_end": "2026-11-27",
+  "benchmark_columns": [
+    "sh.000300",
+    "sh.000905"
+  ],
+  "raw_data_committed": false,
+  "notes": [
+    "Raw CSV files and market.pkl are excluded from Git because of size.",
+    "The committed output files are the evidence snapshot for the reported results.",
+    "Re-downloading public data may change adjusted price levels and therefore lot rounding."
+  ]
+}

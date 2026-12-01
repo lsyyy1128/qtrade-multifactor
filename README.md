@@ -1,5 +1,7 @@
 # A 股多因子选股 + 趋势择时量化交易系统（qtrade）
 
+[![tests](https://github.com/lsyyy1128/qtrade-multifactor/actions/workflows/tests.yml/badge.svg)](https://github.com/lsyyy1128/qtrade-multifactor/actions/workflows/tests.yml)
+
 > 量化交易课程分组项目 · 数据接入、策略设计、回测引擎、结果分析与展示
 > 全程 Python + pandas 手写实现，**未套用 backtrader / zipline 等现成回测框架**，策略与回测逻辑逐行可解释。
 
@@ -80,12 +82,16 @@ python run_backtest.py --config configs/final.json
 
 ```bash
 python run_backtest.py --grid                 # 只做样本内参数网格寻优，最优配置写入 output/grid_best.json
+python -m pytest -q                           # 回测契约测试，不依赖完整行情数据
+python scripts/verify_artifacts.py            # 校验已提交结果文件的 SHA256
 python scripts/experiments.py                 # 策略/参数对照实验（只输出样本内指标）
 python scripts/factor_report.py               # 因子 Rank IC / 分组收益检验
 python scripts/verify_engine.py               # 引擎自检（未来函数截断检验 + 随机对照 + 向量化复算）
 python scripts/data_quality.py                # 数据质量统计（《数据说明与数据质量报告》的数字来源）
 python scripts/md_to_docx.py                  # 把 docs/*.md 转成 Word（给成员 3 并报告用）
 ```
+
+`tests/` 覆盖费用、指标归一化、T+1 成交、涨停不可买和网格样本内约束。GitHub Actions 会在每次提交后执行同一套测试和结果校验。
 
 ## 3. 系统架构（四层分离）
 
