@@ -1,4 +1,4 @@
-"""把后复权价格序列按“最新真实价格”重新缩放到真实价位（一次性数据清洗）。
+"""把后复权价格序列按快照端点真实价格重新缩放到真实价位（一次性数据清洗）。
 
 为什么需要这一步
   后复权价格 = 真实价格 × 累计复权因子，长期分红送转的股票会放大到几千上万。
@@ -7,9 +7,14 @@
   结果大量资金被迫留作现金，仓位失真。
   用一个常数因子把整条序列缩放到真实价位后，收益率完全不变，但股数与金额恢复真实量级。
 
+口径边界
+  端点价格用于校准整手约束，不参与因子或信号计算。严格逐日历史回放应保存每日原始价格和
+  复权因子；当前实现用冻结快照端点价格做常数缩放，属于已披露的数据口径近似。
+
 用法：
-    python scripts/rescale_prices.py            # 就地缩放 data/raw/*.csv
-    python scripts/rescale_prices.py --dry-run  # 只打印将要缩放的比例
+    python scripts/rescale_prices.py                         # 抓取快照端点价格并缩放
+    python scripts/rescale_prices.py --price-file prices.csv # 复用冻结端点价格
+    python scripts/rescale_prices.py --dry-run               # 只打印缩放比例
 """
 
 from __future__ import annotations
@@ -60,10 +65,15 @@ def fetch_last_prices() -> pd.DataFrame:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--price-file", type=Path, default=None, help="包含 code/last_price 的冻结 CSV")
     args = ap.parse_args()
 
-    print("拉取最新真实价格 ...")
-    px = fetch_last_prices()
+    if args.price_file is None:
+        print("拉取快照端点价格 ...")
+        px = fetch_last_prices()
+    else:
+        print(f"读取冻结端点价格：{args.price_file}")
+        px = pd.read_csv(args.price_file, dtype={"code": str})
     px = px[pd.to_numeric(px["last_price"], errors="coerce") > 0]
     px["last_price"] = pd.to_numeric(px["last_price"])
     px.to_csv(RAW / "_last_price.csv", index=False, encoding="utf-8-sig")

@@ -119,6 +119,19 @@ def composite_score(
 
     score = sum(parts) if parts else pd.Series(0.0, index=eligible.index)
 
-    # 只有有效（可交易 + 因子齐全）的标的参与排序
-    valid = eligible & panels["mom_long"].iloc[i].notna() & panels["low_vol"].iloc[i].notna()
+    # 只要求“实际启用”的因子齐全，避免权重为 0 的因子仍影响股票池。
+    valid = eligible.copy()
+    required_panels: list[str] = []
+    if cfg.momentum != 0:
+        required_panels.extend(["mom_short", "mom_long"])
+    if cfg.low_vol != 0:
+        required_panels.append("low_vol")
+    if cfg.value != 0:
+        required_panels.append("value")
+    if cfg.reversal != 0:
+        required_panels.append("reversal")
+    if cfg.turnover != 0:
+        required_panels.append("turnover")
+    for name in required_panels:
+        valid &= panels[name].iloc[i].notna()
     return score.where(valid)
