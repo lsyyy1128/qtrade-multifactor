@@ -24,3 +24,10 @@ jobs:
         run: python -m pytest -q
       - name: 校验结果文件哈希
         run: python scripts/verify_artifacts.py
+      - name: 重建研究台数据
+        run: python scripts/build_site_data.py
+      - name: 检查研究台数据是否同步
+        run: git diff --exit-code -- web/qtrade-research-lab
+      - name: 校验可视化研究台
+        working-directory: web/qtrade-research-lab
+        run: python verify_site.py

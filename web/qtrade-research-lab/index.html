@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A 股多因子策略研究台：策略逻辑、回测实验、稳健性检验与可追溯证据。"
+    />
+    <meta name="theme-color" content="#102523" />
+    <title>QTrade Research Lab | 多因子策略研究台</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102523'/%3E%3Cpath d='M18 18h20a8 8 0 0 1 8 8v20H26a8 8 0 0 1-8-8V18Zm8 8v12a4 4 0 0 0 4 4h8V26H26Z' fill='%233fc5ae'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/site-data.js"></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="i-overview" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+      </symbol>
+      <symbol id="i-strategy" viewBox="0 0 24 24">
+        <circle cx="6" cy="6" r="2"></circle>
+        <circle cx="18" cy="6" r="2"></circle>
+        <circle cx="12" cy="18" r="2"></circle>
+        <path d="M8 6h8M7.5 7.5l3.6 8.7M16.5 7.5l-3.6 8.7"></path>
+      </symbol>
+      <symbol id="i-lab" viewBox="0 0 24 24">
+        <path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.6 4h8.8a3 3 0 0 0 2.6-4l-5-8V3"></path>
+        <path d="M7.5 15h9"></path>
+      </symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24">
+        <path d="M8 3 4 7l4 4M4 7h14"></path>
+        <path d="m16 21 4-4-4-4M20 17H6"></path>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 6v5c0 4.6 2.8 8.3 7 10 4.2-1.7 7-5.4 7-10V6l-7-3Z"></path>
+        <path d="m9 12 2 2 4-5"></path>
+      </symbol>
+      <symbol id="i-system" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="7" height="6" rx="1"></rect>
+        <rect x="14" y="4" width="7" height="6" rx="1"></rect>
+        <rect x="8.5" y="14" width="7" height="6" rx="1"></rect>
+        <path d="M6.5 10v2h11v-2M12 12v2"></path>
+      </symbol>
+      <symbol id="i-evidence" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+        <path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path>
+        <path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"></path>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M5 20h14"></path>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="m8 5 11 7-11 7V5Z"></path>
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+        <path d="M16 3v4M8 3v4M3 10h18"></path>
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24">
+        <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"></path>
+        <path d="M1 14h6M9 8h6M17 16h6"></path>
+      </symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24">
+        <path d="M3 12h4l2-7 4 14 2-7h6"></path>
+      </symbol>
+      <symbol id="i-money" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M16 8h-5a3 3 0 0 0 0 6h2a3 3 0 0 1 0 6H8M12 5v3M12 20v-3"></path>
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 2 9 5-9 5-9-5 9-5Z"></path>
+        <path d="m3 12 9 5 9-5M3 17l9 5 9-5"></path>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"></path>
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M7 7h10v10"></path>
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="m7 7 10 10M17 7v10H7"></path>
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6"></path>
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+        <path d="m7 9 3 3-3 3M13 15h4"></path>
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+        <path d="M14 2v6h6M8 13h8M8 17h6"></path>
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="QTrade Research Lab 首页">
+          <span class="brand-mark">Q</span>
+          <span class="brand-copy">
+            <strong>QTrade</strong>
+            <small>Research Lab</small>
+          </span>
+        </a>
+
+        <div class="side-version">
+          <span>策略版本</span>
+          <strong>MF-300 / v2</strong>
+          <small>2018.01 — 2026.11</small>
+        </div>
+
+        <nav class="main-nav" aria-label="研究台导航">
+          <a class="nav-link" href="#overview" data-view="overview">
+            <svg class="icon"><use href="#i-overview"></use></svg>
+            <span>投研总览</span>
+          </a>
+          <a class="nav-link" href="#strategy" data-view="strategy">
+            <svg class="icon"><use href="#i-strategy"></use></svg>
+            <span>策略逻辑</span>
+          </a>
+          <a class="nav-link" href="#lab" data-view="lab">
+            <svg class="icon"><use href="#i-lab"></use></svg>
+            <span>回测实验</span>
+          </a>
+          <a class="nav-link" href="#experiments" data-view="experiments">
+            <svg class="icon"><use href="#i-compare"></use></svg>
+            <span>对照实验</span>
+          </a>
+          <a class="nav-link" href="#robustness" data-view="robustness">
+            <svg class="icon"><use href="#i-shield"></use></svg>
+            <span>稳健性</span>
+          </a>
+          <a class="nav-link" href="#system" data-view="system">
+            <svg class="icon"><use href="#i-system"></use></svg>
+            <span>系统架构</span>
+          </a>
+          <a class="nav-link" href="#evidence" data-view="evidence">
+            <svg class="icon"><use href="#i-evidence"></use></svg>
+            <span>数据与证据</span>
+          </a>
+        </nav>
+
+        <div class="side-footer">
+          <span class="engine-state"><i></i><span id="engine-mode">离线就绪</span></span>
+          <small>Python · CSV · 无外部依赖</small>
+        </div>
+      </aside>
+
+      <div class="mobile-head">
+        <a class="mobile-brand" href="#overview">
+          <span class="brand-mark">Q</span>
+          <span>QTrade Research</span>
+        </a>
+        <button class="icon-button" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-title">
+            <span id="page-kicker">投研总览</span>
+            <span class="topbar-separator"></span>
+            <span>多因子策略研究台</span>
+          </div>
+          <div class="topbar-actions">
+            <span class="asof"><svg class="icon"><use href="#i-calendar"></use></svg> 数据冻结 2026-11-27</span>
+            <button class="button button--quiet" id="quick-export" type="button">
+              <svg class="icon"><use href="#i-download"></use></svg>
+              <span>导出证据包</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="view" id="view-overview" data-view-panel="overview">
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">A-SHARE MULTI-FACTOR RESEARCH</p>
+                <h1>多因子策略研究台</h1>
+                <p class="view-deck">
+                  动态流动性股票池 · 低换手 / 低波动选股 · 沪深 300 趋势仓位 · 成本与成交约束逐笔入账
+                </p>
+              </div>
+              <div class="heading-stamp">
+                <span>样本内</span>
+                <strong>2018—2022</strong>
+                <span>样本外</span>
+                <strong>2023—2026</strong>
+              </div>
+            </div>
+
+            <div class="metric-grid metric-grid--four">
+              <article class="metric-cell">
+                <div class="metric-label">累计收益率</div>
+                <div class="metric-value" id="metric-total">—</div>
+                <div class="metric-sub"><span>沪深 300</span><strong id="metric-total-bench">—</strong></div>
+                <div class="metric-bar"><span id="metric-total-bar"></span></div>
+              </article>
+              <article class="metric-cell">
+                <div class="metric-label">年化收益率</div>
+                <div class="metric-value" id="metric-cagr">—</div>
+                <div class="metric-sub"><span>沪深 300</span><strong id="metric-cagr-bench">—</strong></div>
+                <div class="metric-bar"><span id="metric-cagr-bar"></span></div>
+              </article>
+              <article class="metric-cell">
+                <div class="metric-label">最大回撤</div>
+                <div class="metric-value metric-value--risk" id="metric-mdd">—</div>
+                <div class="metric-sub"><span>沪深 300</span><strong id="metric-mdd-bench">—</strong></div>
+                <div class="metric-bar metric-bar--risk"><span id="metric-mdd-bar"></span></div>
+              </article>
+              <article class="metric-cell">
+                <div class="metric-label">夏普比率</div>
+                <div class="metric-value" id="metric-sharpe">—</div>
+                <div class="metric-sub"><span>沪深 300</span><strong id="metric-sharpe-bench">—</strong></div>
+                <div class="metric-bar"><span id="metric-sharpe-bar"></span></div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid dashboard-grid--primary">
+              <section class="panel chart-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">PERFORMANCE PATH</p>
+                    <h2>归一化净值与样本切分</h2>
+                  </div>
+                  <div class="segmented" role="group" aria-label="净值区间">
+                    <button class="segmented-button is-active" type="button" data-overview-range="full">全样本</button>
+                    <button class="segmented-button" type="button" data-overview-range="in">样本内</button>
+                    <button class="segmented-button" type="button" data-overview-range="out">样本外</button>
+                  </div>
+                </div>
+                <div class="chart-shell chart-shell--large" id="overview-chart"></div>
+                <div class="chart-caption">
+                  <span><i class="legend-line legend-line--strategy"></i>策略净值</span>
+                  <span><i class="legend-line legend-line--benchmark"></i>沪深 300</span>
+                  <span><i class="legend-band"></i>样本外</span>
+                  <span class="caption-note" id="overview-range-note">策略与基准均从 1.0 起算</span>
+                </div>
+              </section>
+
+              <aside class="panel thesis-panel">
+                <div class="panel-heading panel-heading--stacked">
+                  <div>
+                    <p class="panel-kicker">INVESTMENT THESIS</p>
+                    <h2>策略命题</h2>
+                  </div>
+                  <span class="status-chip status-chip--positive">防守型</span>
+                </div>
+                <p class="thesis-lead">
+                  不预测高收益股票。先排除拥挤、波动剧烈的尾部，再用指数趋势决定是否承担市场风险。
+                </p>
+                <ol class="thesis-chain">
+                  <li>
+                    <span>01</span>
+                    <div><strong>低换手</strong><small>筹码稳定，降低拥挤交易与注意力溢价。</small></div>
+                  </li>
+                  <li>
+                    <span>02</span>
+                    <div><strong>低波动</strong><small>压低组合尾部风险，捕捉低风险异象。</small></div>
+                  </li>
+                  <li>
+                    <span>03</span>
+                    <div><strong>趋势仓位</strong><small>只在沪深 300 趋势成立时持有股票。</small></div>
+                  </li>
+                </ol>
+                <div class="thesis-foot">
+                  <div><span>全区间平均仓位</span><strong>37.4%</strong></div>
+                  <div><span>调仓 / 成交</span><strong>108 / 1,657</strong></div>
+                </div>
+              </aside>
+            </div>
+
+            <div class="dashboard-grid dashboard-grid--secondary">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">RETURN PROFILE</p>
+                    <h2>年度收益结构</h2>
+                  </div>
+                  <span class="inline-note">策略 vs 沪深 300</span>
+                </div>
+                <div class="chart-shell" id="overview-yearly-chart"></div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">MARKET EXPOSURE</p>
+                    <h2>仓位状态</h2>
+                  </div>
+                  <span class="status-chip">0 / 100</span>
+                </div>
+                <div class="exposure-timeline" id="overview-exposure"></div>
+                <div class="exposure-stats">
+                  <div><span>空仓交易日</span><strong>1,280</strong></div>
+                  <div><span>有效交易日</span><strong>2,160</strong></div>
+                  <div><span>平均换手</span><strong>28.4%</strong></div>
+                </div>
+                <p class="panel-insight">
+                  择时避开长熊，却在单边快涨中频繁空仓。收益差异首先由仓位状态解释，而非选股数量。
+                </p>
+              </section>
+            </div>
+
+            <section class="evidence-strip">
+              <div class="evidence-strip__head">
+                <p class="eyebrow">EVIDENCE SNAPSHOT</p>
+                <h2>超额从哪里来</h2>
+              </div>
+              <article>
+                <span class="evidence-index">01</span>
+                <strong>回撤是主要差异</strong>
+                <p>策略最大回撤 -15.75%，基准 -45.60%。择时躲慢熊，但 2020 年急跌并未完全避开。</p>
+                <small>最大回撤发生：2020-01-13 → 2020-03-23</small>
+              </article>
+              <article>
+                <span class="evidence-index">02</span>
+                <strong>样本外超额收敛</strong>
+                <p>年化超额由样本内 +4.49pct 降至样本外 +0.09pct，风险压缩仍然保留。</p>
+                <small>样本外最大回撤 -10.11%，基准 -24.80%</small>
+              </article>
+              <article>
+                <span class="evidence-index">03</span>
+                <strong>成本可控但不是零</strong>
+                <p>累计费用约 2.68 万元，占初始资金 2.68%；零成本情景样本内年化提升约 0.62pct。</p>
+                <small>累计成交额约为初始资金的 49.16 倍</small>
+              </article>
+            </section>
+          </section>
+
+          <section class="view" id="view-strategy" data-view-panel="strategy" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">STRATEGY DESIGN</p>
+                <h1>策略设计逻辑</h1>
+                <p class="view-deck">先回答“什么时候承担风险”，再回答“承担风险时买什么”。</p>
+              </div>
+              <div class="design-score">
+                <span>研究原则</span>
+                <strong>可复现 · 可证伪</strong>
+                <small>每个结论都能回到冻结证据</small>
+              </div>
+            </div>
+
+            <section class="strategy-question">
+              <div class="strategy-question__intro">
+                <p class="eyebrow">DECISION DECOMPOSITION</p>
+                <h2>把组合收益拆成两层可检验决策</h2>
+              </div>
+              <article>
+                <span class="question-number">A</span>
+                <h3>什么时候重仓</h3>
+                <p>课程中的趋势跟踪。沪深 300 收盘价高于 MA60，且 MA60 相比 5 个交易日前上行，才满仓；否则空仓。</p>
+                <dl>
+                  <div><dt>目标</dt><dd>控制市场 beta 与尾部回撤</dd></div>
+                  <div><dt>代价</dt><dd>快涨初期滞后入场</dd></div>
+                </dl>
+              </article>
+              <article>
+                <span class="question-number">B</span>
+                <h3>重仓时买什么</h3>
+                <p>课程中的横截面多因子。对动态流动性池内股票进行缩尾、标准化和 1:1 因子合成，选前 30 只等权持有。</p>
+                <dl>
+                  <div><dt>目标</dt><dd>排除最差风险簇，而非押注单一赢家</dd></div>
+                  <div><dt>代价</dt><dd>在市场风格极端集中时可能跑输</dd></div>
+                </dl>
+              </article>
+            </section>
+
+            <section class="panel panel--spacious">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">FACTOR EVIDENCE</p>
+                  <h2>因子不是先验拍定，而是经过截面检验后进入组合</h2>
+                </div>
+                <span class="inline-note">61 个截面 · 未来 20 日收益 · Spearman Rank IC</span>
+              </div>
+              <div class="factor-layout">
+                <div class="factor-chart-wrap">
+                  <div class="chart-shell chart-shell--medium" id="factor-ic-chart"></div>
+                </div>
+                <div class="factor-table-wrap">
+                  <table class="data-table data-table--compact">
+                    <thead>
+                      <tr>
+                        <th>因子</th>
+                        <th class="num">IC 均值</th>
+                        <th class="num">IC_IR</th>
+                        <th class="num">t 值</th>
+                        <th>处理</th>
+                      </tr>
+                    </thead>
+                    <tbody id="factor-table"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="factor-callout">
+                <div><span class="status-dot status-dot--good"></span><strong>保留</strong><p>低换手 IC 0.128、t=4.36；低波动 IC 0.108、t=3.35。</p></div>
+                <div><span class="status-dot status-dot--muted"></span><strong>放弃</strong><p>反转显著但换手成本高；动量在当前样本方向相反；价值因子不显著。</p></div>
+                <div><span class="status-dot status-dot--warn"></span><strong>纪律</strong><p>因子选择只使用样本内证据，样本外不回头调参。</p></div>
+              </div>
+              <div class="method-ledger">
+                <div><span>缺失值</span><strong>保留 NaN</strong><p>停牌价格不向前填充；因子或成交条件不足的股票不进入当日排序。</p></div>
+                <div><span>中心化</span><strong>横截面 Z-score</strong><p>先做双侧 1% 缩尾，再令截面均值归零、尺度归一到标准差。</p></div>
+                <div><span>共线性</span><strong>不宣称已正交</strong><p>当前冻结输出没有行业/规模正交回归证据，因此不把“已正交化”写成结果；若加入正交，需要回到完整原始面板重新估计并重跑。</p></div>
+                <div><span>因子覆盖</span><strong>价值、动量、反转均检验</strong><p>质量与规模未纳入最终模型；前者缺少稳定财务面板，后者与流动性池和容量约束重叠。</p></div>
+              </div>
+            </section>
+
+            <div class="strategy-grid">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">SIGNAL CONSTRUCTION</p>
+                    <h2>从原始量价到目标组合</h2>
+                  </div>
+                  <span class="status-chip">月度频率</span>
+                </div>
+                <ol class="process-list">
+                  <li><span>1</span><div><strong>动态股票池</strong><p>过去 60 日日均成交额前 300；上市满 250 日；剔除 ST、停牌与低流动性标的。</p></div></li>
+                  <li><span>2</span><div><strong>缩尾与标准化</strong><p>横截面双侧 1% 缩尾，再做 Z-score，避免极端值与量纲影响排序。</p></div></li>
+                  <li><span>3</span><div><strong>经济方向统一</strong><p>换手率与波动率取负号，使“低换手、低波动”都对应更高得分。</p></div></li>
+                  <li><span>4</span><div><strong>固定权重合成</strong><p>0.5 × 低换手 + 0.5 × 低波动。固定权重避免样本内二次寻优造成过拟合。</p></div></li>
+                  <li><span>5</span><div><strong>组合与约束</strong><p>取前 30 名等权，单票上限 8%；每 20 个交易日调仓一次。</p></div></li>
+                </ol>
+              </section>
+
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">PORTFOLIO SHAPE</p>
+                    <h2>分组收益揭示的结构</h2>
+                  </div>
+                  <span class="inline-note">Q1 最差 → Q5 最好</span>
+                </div>
+                <div class="chart-shell chart-shell--medium" id="quantile-chart"></div>
+                <p class="panel-insight">
+                  两个因子的主要贡献来自排除 Q1 最差组，而 Q2—Q5 的差异相对有限。因此组合需要分散，持仓 10 只会把噪声放大。
+                </p>
+              </section>
+            </div>
+
+            <section class="decision-audit">
+              <div class="decision-audit__head">
+                <p class="eyebrow">DESIGN AUDIT</p>
+                <h2>被比较、被否定的方案</h2>
+              </div>
+              <article>
+                <div class="audit-label">止损</div>
+                <h3>-12% 个股止损未采用</h3>
+                <p>月度调仓已经承担换仓功能。机械止损会提高换手并可能与趋势仓位重复，因此本轮不把个股止损加入正式版本。</p>
+              </article>
+              <article>
+                <div class="audit-label">频率</div>
+                <h3>40 日调仓未采用</h3>
+                <p>交易次数减少，但低换手因子的信息衰减更快。样本内年化降至 2.46%，说明节省成本不足以弥补信号陈旧。</p>
+              </article>
+              <article>
+                <div class="audit-label">容量</div>
+                <h3>50 只持仓没有事后替换</h3>
+                <p>50 只样本内表现更好，但不在预设网格内。最终保留 30 只，避免看到结果后再选择参数。</p>
+              </article>
+            </section>
+
+            <section class="panel panel--dark">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker panel-kicker--light">NO-LOOKAHEAD CONTRACT</p>
+                  <h2>决策与成交严格隔一日</h2>
+                </div>
+                <span class="status-chip status-chip--on-dark">截断差异 0.00e+00</span>
+              </div>
+              <div class="time-grid">
+                <div><span>T 日收盘</span><strong>读取 T 日及以前数据</strong><small>因子、股票池、MA60 全部完成后才生成目标权重</small></div>
+                <div class="time-arrow"><svg class="icon"><use href="#i-chevron"></use></svg></div>
+                <div><span>T+1 日开盘</span><strong>按开盘价成交</strong><small>涨停不买、跌停不卖、停牌不成交、100 股整手</small></div>
+                <div class="time-arrow"><svg class="icon"><use href="#i-chevron"></use></svg></div>
+                <div><span>T+1 日收盘</span><strong>持仓估值并记录净值</strong><small>费用、滑点、现金利息全部逐日入账</small></div>
+              </div>
+            </section>
+          </section>
+
+          <section class="view" id="view-lab" data-view-panel="lab" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">INTERACTIVE BACKTEST</p>
+                <h1>回测实验台</h1>
+                <p class="view-deck">在冻结的真实净值、成交与费用记录上重新计算区间、资本、成本和仓位情景。</p>
+              </div>
+              <span class="engine-badge"><i></i><span id="lab-engine-label">本地计算引擎</span></span>
+            </div>
+
+            <div class="lab-layout">
+              <aside class="panel lab-controls">
+                <div class="panel-heading panel-heading--stacked">
+                  <div>
+                    <p class="panel-kicker">SCENARIO INPUT</p>
+                    <h2>实验参数</h2>
+                  </div>
+                </div>
+                <form id="lab-form" novalidate>
+                  <div class="form-group">
+                    <label>区间预设</label>
+                    <div class="segmented segmented--full">
+                      <button class="segmented-button is-active" type="button" data-lab-preset="full">全样本</button>
+                      <button class="segmented-button" type="button" data-lab-preset="in">样本内</button>
+                      <button class="segmented-button" type="button" data-lab-preset="out">样本外</button>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="lab-start">起始日期</label>
+                      <input id="lab-start" name="startDate" type="date" min="2018-01-02" max="2026-11-27" value="2018-01-02" />
+                    </div>
+                    <div class="form-group">
+                      <label for="lab-end">结束日期</label>
+                      <input id="lab-end" name="endDate" type="date" min="2018-01-02" max="2026-11-27" value="2026-11-27" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="lab-capital">初始资金</label>
+                    <div class="input-with-unit">
+                      <input id="lab-capital" name="initialCapital" type="number" min="10000" max="10000000000" step="10000" value="1000000" />
+                      <span>元</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="lab-slippage">单边滑点</label>
+                    <div class="input-with-unit">
+                      <input id="lab-slippage" name="slippageBps" type="number" min="0" max="100" step="0.5" value="10" />
+                      <span>bp</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="lab-commission">佣金</label>
+                    <div class="input-with-unit">
+                      <input id="lab-commission" name="commissionBps" type="number" min="0" max="50" step="0.1" value="2.5" />
+                      <span>bp</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="lab-riskfree">现金收益率</label>
+                    <div class="input-with-unit">
+                      <input id="lab-riskfree" name="cashRate" type="number" min="-5" max="20" step="0.1" value="2" />
+                      <span>%</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="lab-exposure">股票仓位缩放 <output id="exposure-output">1.00×</output></label>
+                    <input id="lab-exposure" name="exposureScale" type="range" min="0.5" max="1.5" step="0.05" value="1" />
+                    <div class="range-scale"><span>0.50×</span><span>1.00×</span><span>1.50×</span></div>
+                  </div>
+                  <label class="checkbox-row"><input id="lab-benchmark" name="showBenchmark" type="checkbox" checked /><span>显示沪深 300 基准</span></label>
+                  <p class="form-error" id="lab-error" role="alert"></p>
+                  <div class="form-actions">
+                    <button class="button button--primary" id="run-lab" type="submit">
+                      <svg class="icon"><use href="#i-play"></use></svg>
+                      <span>重新计算</span>
+                    </button>
+                    <button class="button button--quiet" id="reset-lab" type="button">
+                      <svg class="icon"><use href="#i-reset"></use></svg>
+                      <span>恢复基线</span>
+                    </button>
+                  </div>
+                </form>
+              </aside>
+
+              <div class="lab-results">
+                <div class="lab-summary">
+                  <div>
+                    <span>当前区间</span>
+                    <strong id="lab-range">—</strong>
+                    <small id="lab-days">—</small>
+                  </div>
+                  <div>
+                    <span>计算来源</span>
+                    <strong id="lab-source">—</strong>
+                    <small id="lab-cost-note">—</small>
+                  </div>
+                  <div>
+                    <span>期末资产</span>
+                    <strong id="lab-ending-capital">—</strong>
+                    <small>扣除情景费用后</small>
+                  </div>
+                </div>
+
+                <div class="metric-grid metric-grid--lab" id="lab-metrics"></div>
+
+                <section class="panel chart-panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="panel-kicker">SCENARIO NAV</p>
+                      <h2>情景净值</h2>
+                    </div>
+                    <div class="chart-actions">
+                      <span class="inline-note" id="lab-scenario-label">基线情景</span>
+                      <button class="text-button" id="export-lab-csv" type="button"><svg class="icon"><use href="#i-download"></use></svg>CSV</button>
+                      <button class="text-button" id="export-lab-json" type="button"><svg class="icon"><use href="#i-file"></use></svg>JSON</button>
+                    </div>
+                  </div>
+                  <div class="chart-shell chart-shell--large" id="lab-nav-chart"></div>
+                </section>
+
+                <section class="panel chart-panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="panel-kicker">RISK PATH</p>
+                      <h2>回撤与风险补偿</h2>
+                    </div>
+                    <span class="inline-note">回撤按当前情景重新计算</span>
+                  </div>
+                  <div class="chart-shell chart-shell--medium" id="lab-drawdown-chart"></div>
+                </section>
+
+                <section class="panel">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="panel-kicker">RESULT DETAIL</p>
+                      <h2>结果明细</h2>
+                    </div>
+                    <div class="segmented" role="group" aria-label="结果表类型">
+                      <button class="segmented-button is-active" type="button" data-lab-table="metrics">绩效</button>
+                      <button class="segmented-button" type="button" data-lab-table="yearly">年度</button>
+                      <button class="segmented-button" type="button" data-lab-table="trades">成交</button>
+                    </div>
+                  </div>
+                  <div class="table-wrap" id="lab-table"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-experiments" data-view-panel="experiments" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">CONTROLLED EXPERIMENTS</p>
+                <h1>对照实验</h1>
+                <p class="view-deck">改变择时、因子、持仓数量、调仓周期和成本，观察结果如何变化，而不是只看一条最终净值。</p>
+              </div>
+              <span class="experiment-count"><strong>11</strong><span>组样本内实验</span></span>
+            </div>
+
+            <section class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">RISK–RETURN MAP</p>
+                  <h2>实验分布：年化收益与最大回撤</h2>
+                </div>
+                <div class="legend-cluster">
+                  <span><i class="legend-dot legend-dot--base"></i>最终方案</span>
+                  <span><i class="legend-dot legend-dot--timing"></i>择时</span>
+                  <span><i class="legend-dot legend-dot--factor"></i>因子</span>
+                  <span><i class="legend-dot legend-dot--portfolio"></i>组合</span>
+                  <span><i class="legend-dot legend-dot--cost"></i>成本</span>
+                </div>
+              </div>
+              <div class="chart-shell chart-shell--xlarge" id="experiment-scatter"></div>
+              <div class="chart-caption">
+                <span>向右：年化收益更高</span>
+                <span>向上：最大回撤更浅</span>
+                <span>点大小：夏普比率绝对值</span>
+              </div>
+            </section>
+
+            <div class="experiment-layout">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">EXPERIMENT TABLE</p>
+                    <h2>全部实验</h2>
+                  </div>
+                  <div class="segmented" role="group" aria-label="实验筛选">
+                    <button class="segmented-button is-active" type="button" data-experiment-filter="all">全部</button>
+                    <button class="segmented-button" type="button" data-experiment-filter="timing">择时</button>
+                    <button class="segmented-button" type="button" data-experiment-filter="factor">因子</button>
+                    <button class="segmented-button" type="button" data-experiment-filter="portfolio">组合</button>
+                    <button class="segmented-button" type="button" data-experiment-filter="cost">成本</button>
+                  </div>
+                </div>
+                <div class="table-wrap" id="experiment-table"></div>
+              </section>
+
+              <aside class="panel experiment-note">
+                <div class="panel-heading panel-heading--stacked">
+                  <div>
+                    <p class="panel-kicker">INTERPRETATION</p>
+                    <h2>为什么保留稳健版</h2>
+                  </div>
+                </div>
+                <div class="interpretation-list">
+                  <article>
+                    <span>01</span>
+                    <div><strong>最高夏普方案未通过样本外</strong><p>正交双低反转样本内夏普 0.42，但样本外年化 -2.10%，未采用。</p></div>
+                  </article>
+                  <article>
+                    <span>02</span>
+                    <div><strong>连续方向也没有延续</strong><p>正交反转加波动目标将样本内回撤降到 -11.41%，但样本外年化仍为 -0.10%。</p></div>
+                  </article>
+                  <article>
+                    <span>03</span>
+                    <div><strong>网格再次确认 30 只与 MA60</strong><p>6 组修复后网格中，30 只持仓和 MA60 的样本内夏普最高，因此保留现有参数。</p></div>
+                  </article>
+                  <article>
+                    <span>04</span>
+                    <div><strong>策略对成本敏感</strong><p>成本提高 5 倍后，样本内年化降至 0.42%，夏普转负，容量约束必须披露。</p></div>
+                  </article>
+                </div>
+              </aside>
+            </div>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">GRID SEARCH</p>
+                  <h2>参数网格与选择边界</h2>
+                </div>
+                <span class="inline-note">6 组修复后网格 · 收益 / 回撤 / 夏普共同观察</span>
+              </div>
+              <div class="table-wrap" id="grid-table"></div>
+            </section>
+          </section>
+
+          <section class="view" id="view-robustness" data-view-panel="robustness" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">ROBUSTNESS &amp; FAILURE MODES</p>
+                <h1>稳健性与失效边界</h1>
+                <p class="view-deck">样本外不粉饰。保留结构性优点，也明确收益衰减、模型假设和数据限制。</p>
+              </div>
+              <span class="status-chip status-chip--positive">未来函数截断通过</span>
+            </div>
+
+            <section class="sample-comparison">
+              <article>
+                <div class="sample-head"><span>IN SAMPLE</span><strong>2018—2022</strong></div>
+                <div class="sample-metrics">
+                  <div><span>年化</span><strong>+3.37%</strong></div>
+                  <div><span>年化超额</span><strong class="positive">+4.49pct</strong></div>
+                  <div><span>最大回撤</span><strong class="negative">-15.75%</strong></div>
+                  <div><span>夏普</span><strong>0.18</strong></div>
+                </div>
+              </article>
+              <article>
+                <div class="sample-head"><span>OUT OF SAMPLE</span><strong>2023—2026</strong></div>
+                <div class="sample-metrics">
+                  <div><span>年化</span><strong>+1.27%</strong></div>
+                  <div><span>年化超额</span><strong class="positive">+0.09pct</strong></div>
+                  <div><span>最大回撤</span><strong class="negative">-10.11%</strong></div>
+                  <div><span>夏普</span><strong>-0.08</strong></div>
+                </div>
+              </article>
+              <aside>
+                <span class="eyebrow">READOUT</span>
+                <h2>Alpha 收敛，风险压缩仍在</h2>
+                <p>样本外累计超额仅 +0.34pct，但最大回撤约为基准的四成。策略更像“少亏型”配置，而非稳定高收益 alpha。</p>
+              </aside>
+            </section>
+
+            <div class="dashboard-grid dashboard-grid--secondary">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">YEARLY REGIME</p>
+                    <h2>牛熊环境中的收益方向</h2>
+                  </div>
+                  <span class="inline-note">下跌市胜，快牛市落后</span>
+                </div>
+                <div class="chart-shell" id="robust-yearly-chart"></div>
+              </section>
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">DRAWDOWN COMPARISON</p>
+                    <h2>回撤深度</h2>
+                  </div>
+                  <span class="inline-note">全样本</span>
+                </div>
+                <div class="drawdown-compare">
+                  <div class="drawdown-row">
+                    <div><span>策略</span><strong>-15.75%</strong></div>
+                    <div class="drawdown-track"><span style="width:34.4%"></span></div>
+                  </div>
+                  <div class="drawdown-row drawdown-row--bench">
+                    <div><span>沪深 300</span><strong>-45.60%</strong></div>
+                    <div class="drawdown-track"><span style="width:100%"></span></div>
+                  </div>
+                </div>
+                <div class="drawdown-window">
+                  <span>策略最大回撤窗口</span>
+                  <strong>2019-04-19 → 2020-03-23</strong>
+                  <p>回撤跨越高点后的震荡与疫情冲击，说明趋势过滤擅长慢熊，不擅长瞬时跳空。</p>
+                </div>
+              </section>
+            </div>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">ENGINE AUDIT</p>
+                  <h2>可验证的内核</h2>
+                </div>
+                <span class="inline-note">全部结论来自冻结输出与复算脚本</span>
+              </div>
+              <div class="audit-grid">
+                <article>
+                  <span class="audit-status"><svg class="icon"><use href="#i-check"></use></svg>通过</span>
+                  <h3>未来函数截断检验</h3>
+                  <p>三个历史截面在截断数据与全量数据下，目标权重最大差额均为 0.00e+00。</p>
+                  <code>max |w_cutoff − w_full| = 0</code>
+                </article>
+                <article>
+                  <span class="audit-status"><svg class="icon"><use href="#i-check"></use></svg>通过</span>
+                  <h3>随机选股对照</h3>
+                  <p>同池、同择时随机抽 30 只，累计 -30.93%，最大回撤 -52.69%，排除了“随便选都能赚钱”。</p>
+                  <code>strategy +23.00% vs random −30.93%</code>
+                </article>
+                <article>
+                  <span class="audit-status audit-status--expected">差异可解释</span>
+                  <h3>独立向量化复算</h3>
+                  <p>无择时、无成本样本内，向量化脚本 7.89%，逐日引擎 8.86%；差额来自整手、漂移和未成交。</p>
+                  <code>8.86% − 7.89% = 0.97pct</code>
+                </article>
+              </div>
+            </section>
+
+            <div class="robustness-grid">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">DATA COVERAGE</p>
+                    <h2>数据质量</h2>
+                  </div>
+                  <span class="status-chip">5,040 只</span>
+                </div>
+                <div class="coverage-block">
+                  <div class="coverage-figure"><strong>82.76%</strong><span>回测区间整体字段覆盖率</span></div>
+                  <div class="coverage-stats">
+                    <div><span>交易日</span><strong>2,892</strong></div>
+                    <div><span>矩阵单元</span><strong>14.58M</strong></div>
+                    <div><span>基准行数</span><strong>2,892</strong></div>
+                  </div>
+                </div>
+                <div class="coverage-bars" id="coverage-bars"></div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">LIMITATIONS</p>
+                    <h2>策略局限</h2>
+                  </div>
+                  <span class="status-chip status-chip--warn">必须说明</span>
+                </div>
+                <div class="limitation-list">
+                  <details open>
+                    <summary>绝对收益偏低</summary>
+                    <p>长期平均仓位 37.4%，以压低回撤换取较低收益。全样本年化 2.45%，仅略高于货币基金。</p>
+                  </details>
+                  <details>
+                    <summary>样本外 alpha 衰减</summary>
+                    <p>2023—2026 年风格集中于高股息与小市值题材，策略两端暴露都不充分，年化超额降至 0.09pct。</p>
+                  </details>
+                  <details>
+                    <summary>基准口径并非全收益</summary>
+                    <p>个股为后复权，沪深 300 为价格指数。分红差使超额可能高估，严格检验应使用全收益指数。</p>
+                  </details>
+                  <details>
+                    <summary>免费数据存在近似</summary>
+                    <p>ST 使用历史名称前缀近似；停牌以无 K 线近似；涨跌停用 ±9.5% 判断，未模拟一字板排队。</p>
+                  </details>
+                  <details>
+                    <summary>策略容量与风格漂移</summary>
+                    <p>流动性池会随市场风格漂移，资金规模上升后成交冲击和小盘容量约束会削弱策略。</p>
+                  </details>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="view-system" data-view-panel="system" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">SYSTEM ARCHITECTURE</p>
+                <h1>系统架构</h1>
+                <p class="view-deck">数据层、因子层、策略层、回测层、分析层与展示层职责分离，关键时序可以逐行追溯。</p>
+              </div>
+              <span class="engine-badge"><i></i><span>真实策略内核</span></span>
+            </div>
+
+            <section class="architecture-band">
+              <div class="arch-node">
+                <span>01</span>
+                <svg class="icon"><use href="#i-evidence"></use></svg>
+                <strong>数据接入</strong>
+                <p>东财公开行情</p>
+                <small>后复权 · 日频 · 动态池</small>
+              </div>
+              <div class="arch-link">→</div>
+              <div class="arch-node">
+                <span>02</span>
+                <svg class="icon"><use href="#i-layers"></use></svg>
+                <strong>因子面板</strong>
+                <p>量价特征</p>
+                <small>缩尾 · Z-score · 合成</small>
+              </div>
+              <div class="arch-link">→</div>
+              <div class="arch-node">
+                <span>03</span>
+                <svg class="icon"><use href="#i-strategy"></use></svg>
+                <strong>策略信号</strong>
+                <p>选股 + 择时</p>
+                <small>Top 30 · MA60 · 等权</small>
+              </div>
+              <div class="arch-link">→</div>
+              <div class="arch-node">
+                <span>04</span>
+                <svg class="icon"><use href="#i-activity"></use></svg>
+                <strong>回测引擎</strong>
+                <p>T+1 开盘撮合</p>
+                <small>费用 · 滑点 · 涨跌停</small>
+              </div>
+              <div class="arch-link">→</div>
+              <div class="arch-node">
+                <span>05</span>
+                <svg class="icon"><use href="#i-lab"></use></svg>
+                <strong>分析与展示</strong>
+                <p>指标 · 图表 · 导出</p>
+                <small>报告与网站共用同一输出</small>
+              </div>
+            </section>
+
+            <div class="architecture-grid">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">MODULE BOUNDARIES</p>
+                    <h2>代码边界与职责</h2>
+                  </div>
+                  <span class="status-chip">2,485 行 Python</span>
+                </div>
+                <div class="module-list">
+                  <article><span>数据层</span><code>qtrade/data/loader.py</code><p>CSV → 日期 × 代码矩阵；保留停牌 NaN，不向前填充。</p></article>
+                  <article><span>因子层</span><code>qtrade/factors/library.py</code><p>动量、波动、反转、换手、价值因子及横截面预处理。</p></article>
+                  <article><span>策略层</span><code>qtrade/strategy/multifactor.py</code><p>动态池、综合得分、目标权重、仓位择时与可选止损。</p></article>
+                  <article><span>回测层</span><code>qtrade/engine/backtest.py</code><p>逐日推进账户、T+1 成交、停牌与涨跌停约束。</p></article>
+                  <article><span>成本层</span><code>qtrade/engine/broker.py</code><p>佣金、最低收费、印花税、过户费、滑点与整手。</p></article>
+                  <article><span>分析层</span><code>qtrade/analytics/</code><p>四项核心指标、净值图、年度收益与 Markdown 报告。</p></article>
+                </div>
+              </section>
+
+              <section class="panel code-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">CORE INVARIANTS</p>
+                    <h2>三条不能破坏的约束</h2>
+                  </div>
+                  <span class="status-chip status-chip--positive">可审计</span>
+                </div>
+                <div class="code-block">
+                  <div class="code-head"><span>时序</span><small>T signal → T+1 fill</small></div>
+<pre><code>pending_w = strategy.target_weights(i)
+# 当日收盘仅生成指令，不成交
+# 下一交易日开盘执行 pending_w</code></pre>
+                </div>
+                <div class="code-block">
+                  <div class="code-head"><span>因子窗口</span><small>only backward looking</small></div>
+<pre><code>low_turnover = -turn.rolling(window).mean()
+low_vol = -ret.rolling(window).std() * sqrt(252)</code></pre>
+                </div>
+                <div class="code-block">
+                  <div class="code-head"><span>成交成本</span><small>per-trade ledger</small></div>
+<pre><code>buy_price  = open_px * (1 + slippage)
+sell_price = open_px * (1 - slippage)
+fee = commission + transfer_fee + stamp_duty</code></pre>
+                </div>
+              </section>
+            </div>
+
+            <section class="panel panel--dark system-flow">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker panel-kicker--light">EXECUTION LIFECYCLE</p>
+                  <h2>一次调仓的完整生命周期</h2>
+                </div>
+                <span class="status-chip status-chip--on-dark">可复现</span>
+              </div>
+              <ol class="lifecycle">
+                <li><span>1</span><div><strong>更新可投资域</strong><small>历史长度、流动性、ST、停牌状态</small></div></li>
+                <li><span>2</span><div><strong>计算因子</strong><small>滚动窗口 + 当日截面预处理</small></div></li>
+                <li><span>3</span><div><strong>确定仓位</strong><small>沪深 300 与 MA60 趋势状态</small></div></li>
+                <li><span>4</span><div><strong>生成目标</strong><small>Top 30 等权、单票上限、缓冲带</small></div></li>
+                <li><span>5</span><div><strong>T+1 撮合</strong><small>涨跌停、停牌、整手、现金约束</small></div></li>
+                <li><span>6</span><div><strong>收盘估值</strong><small>逐笔记账、NAV、仓位与回撤</small></div></li>
+              </ol>
+            </section>
+
+            <section class="panel development-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">DEVELOPMENT AUDIT</p>
+                  <h2>研发协作与校验边界</h2>
+                </div>
+                <span class="status-chip">逐项复核</span>
+              </div>
+              <div class="development-audit">
+                <article>
+                  <span>01 · 数据脚本</span>
+                  <strong>AI 初稿，人工核对口径</strong>
+                  <p>数据抓取脚本由 AI 辅助生成初版；接口字段、后复权、停牌状态与缺失值处理由成员逐项检查。</p>
+                </article>
+                <article>
+                  <span>02 · 策略定义</span>
+                  <strong>先写规则，再实现代码</strong>
+                  <p>股票池、因子方向、Top 30、MA60 与样本内外的选择由策略规则卡固定，AI 辅助向量化实现。</p>
+                </article>
+                <article>
+                  <span>03 · 回测引擎</span>
+                  <strong>AI 骨架，人工审计时序</strong>
+                  <p>T+1 成交、100 股整手、最低佣金、滑点、涨跌停不可成交等规则逐条复核并使用截断检验。</p>
+                </article>
+                <article>
+                  <span>04 · 结果分析</span>
+                  <strong>结论必须回到输出文件</strong>
+                  <p>样本外衰减、成本影响与回撤来源均以冻结输出为依据；网站和报告共用同一套指标口径。</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">REPRODUCIBILITY</p>
+                  <h2>可复现入口</h2>
+                </div>
+                <span class="inline-note">同一套输出驱动网站与报告</span>
+              </div>
+              <div class="command-grid">
+                <div><span>安装</span><code>pip install -r requirements.txt</code></div>
+                <div><span>数据</span><code>python scripts/download_data.py</code></div>
+                <div><span>回测</span><code>python run_backtest.py --config configs/final.json</code></div>
+                <div><span>验证</span><code>python scripts/verify_engine.py</code></div>
+                <div><span>网站</span><code>python server.py</code></div>
+                <div><span>输出</span><code>output/nav.csv · trades.csv · metrics.json</code></div>
+              </div>
+            </section>
+          </section>
+
+          <section class="view" id="view-evidence" data-view-panel="evidence" hidden>
+            <div class="view-heading">
+              <div>
+                <p class="eyebrow">DATA &amp; TRACEABILITY</p>
+                <h1>数据与证据</h1>
+                <p class="view-deck">每个结论都能指向数据字段、计算模块、输出文件与复现命令。</p>
+              </div>
+              <div class="heading-stamp heading-stamp--compact">
+                <span>数据源</span>
+                <strong>东方财富</strong>
+                <span>版本</span>
+                <strong>2026-11-27</strong>
+              </div>
+            </div>
+
+            <section class="data-lineage">
+              <div class="lineage-step"><span>01</span><strong>公开行情</strong><small>5,040 只 A 股 · 2,892 个交易日</small></div>
+              <div class="lineage-line"></div>
+              <div class="lineage-step"><span>02</span><strong>清洗与对齐</strong><small>后复权 · 日期 × 代码矩阵</small></div>
+              <div class="lineage-line"></div>
+              <div class="lineage-step"><span>03</span><strong>冻结回测</strong><small>2,160 个有效交易日</small></div>
+              <div class="lineage-line"></div>
+              <div class="lineage-step"><span>04</span><strong>证据输出</strong><small>NAV · trades · metrics · audit</small></div>
+            </section>
+
+            <div class="evidence-grid">
+              <section class="panel evidence-map">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">RESEARCH EVIDENCE MAP</p>
+                    <h2>研究问题与可验证证据</h2>
+                  </div>
+                  <span class="inline-note">从结论回溯到指标、成交与代码</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table evidence-table">
+                    <thead>
+                      <tr><th>研究问题</th><th>证据类型</th><th>网站分析</th><th>原始证据</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>策略是否优于基准</td><td>结果证据</td><td>总览、回测实验、年度收益</td><td><code>metrics.json / nav.csv</code></td></tr>
+                      <tr><td>内核是否真实可运行</td><td>工程证据</td><td>系统架构、回测实验台、引擎审计</td><td><code>qtrade/ / verify_log.txt</code></td></tr>
+                      <tr><td>信号为何成立</td><td>主研究证据</td><td>因子检验、组合构建、择时取舍、否定方案</td><td><code>factor_ic.csv / config_used.json</code></td></tr>
+                      <tr><td>数据能否支撑结论</td><td>数据证据</td><td>数据血缘、覆盖率、局限与字段口径</td><td><code>data_quality.json</code></td></tr>
+                      <tr><td>结果能否复现</td><td>复现证据</td><td>模块边界、输出约定、运行命令</td><td><code>README / requirements / commits</code></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <aside class="panel evidence-downloads">
+                <div class="panel-heading panel-heading--stacked">
+                  <div>
+                    <p class="panel-kicker">FROZEN ARTIFACTS</p>
+                    <h2>冻结证据文件</h2>
+                  </div>
+                </div>
+                <a href="downloads/nav.csv" download><span>净值与仓位</span><code>nav.csv</code><svg class="icon"><use href="#i-download"></use></svg></a>
+                <a href="downloads/trades.csv" download><span>逐笔成交</span><code>trades.csv</code><svg class="icon"><use href="#i-download"></use></svg></a>
+                <a href="downloads/metrics.json" download><span>绩效指标</span><code>metrics.json</code><svg class="icon"><use href="#i-download"></use></svg></a>
+                <a href="downloads/factor_ic.csv" download><span>因子检验</span><code>factor_ic.csv</code><svg class="icon"><use href="#i-download"></use></svg></a>
+                <a href="downloads/verify_log.txt" download><span>内核审计</span><code>verify_log.txt</code><svg class="icon"><use href="#i-download"></use></svg></a>
+              </aside>
+            </div>
+
+            <div class="dashboard-grid dashboard-grid--secondary">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">FIELD COVERAGE</p>
+                    <h2>字段覆盖与可用性</h2>
+                  </div>
+                  <span class="inline-note">回测区间</span>
+                </div>
+                <div class="field-coverage" id="field-coverage"></div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="panel-kicker">OUTPUT CONTRACT</p>
+                    <h2>输出文件与用途</h2>
+                  </div>
+                  <span class="status-chip">可追溯</span>
+                </div>
+                <div class="output-contract">
+                  <div><code>output/nav.csv</code><span>日净值、基准、回撤、仓位</span></div>
+                  <div><code>output/trades.csv</code><span>1657 笔成交与费用</span></div>
+                  <div><code>output/rebalance_log.csv</code><span>108 次调仓决策快照</span></div>
+                  <div><code>output/metrics.json</code><span>全样本 / 样本内外 / 分年度指标</span></div>
+                  <div><code>output/factor_ic.csv</code><span>因子 Rank IC / IR / t 值</span></div>
+                  <div><code>output/verify_log.txt</code><span>未来函数与复算审计</span></div>
+                </div>
+              </section>
+            </div>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">DATA RISKS</p>
+                  <h2>数据口径与现实约束</h2>
+                </div>
+                <span class="status-chip status-chip--warn">4 项已知限制</span>
+              </div>
+              <div class="risk-ledger">
+                <div><span>01</span><strong>价格口径</strong><p>个股后复权，沪深 300 为价格指数；分红差可能抬高策略超额约 2pct/年。</p></div>
+                <div><span>02</span><strong>ST 状态</strong><p>免费接口缺少逐日 ST 标记，只能按名称前缀近似，历史切换日无法完全还原。</p></div>
+                <div><span>03</span><strong>停牌与涨跌停</strong><p>无 K 线近似停牌；±9.5% 近似涨跌停，没有模拟一字板排队成交概率。</p></div>
+                <div><span>04</span><strong>数据缺失</strong><p>整体覆盖 73.67%，回测区间 82.76%；缺失保留为 NaN，不做前向填充。</p></div>
+              </div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
