@@ -1,11 +1,10 @@
-# 运行依赖（Python >= 3.10）
+# Runtime and test dependencies for Python >= 3.10.
 pandas>=2.0
 numpy>=1.24
 matplotlib>=3.7
+pytest>=8.0
 
-# 说明：
-# 1) 数据抓取只依赖标准库 urllib + pandas，不需要额外安装；
-# 2) 数据处理全部用 pandas/numpy 手工实现，未使用 backtrader / zipline 等回测框架；
-# 3) 如需用 baostock / akshare 交叉验证数据，可自行 pip install（非必需）。
-# 4) 仅 scripts/md_to_docx.py（把 docs/*.md 转成 Word）需要 python-docx，回测本身不依赖：
-#    pip install python-docx
+# Data download uses urllib from the standard library and pandas.
+# The backtest engine is implemented with pandas/numpy only.
+# baostock/akshare are optional cross-check tools and are not required.
+# python-docx is only needed by scripts/md_to_docx.py.
