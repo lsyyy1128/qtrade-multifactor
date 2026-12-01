@@ -212,12 +212,17 @@ def grid_search(base: Config) -> tuple[Config, pd.DataFrame]:
 
 
 # --------------------------------------------------------------------------- #
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="多因子选股 + 趋势择时 回测系统")
     ap.add_argument("--config", default="configs/final.json")
     ap.add_argument("--out", default=None, help="输出目录（默认取配置里的 output_dir）")
     ap.add_argument("--rebuild-data", action="store_true", help="忽略数据缓存重建面板")
     ap.add_argument("--grid", action="store_true", help="先在样本内做参数网格寻优")
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = build_parser()
     args = ap.parse_args(argv)
 
     cfg = Config.load(ROOT / args.config)
