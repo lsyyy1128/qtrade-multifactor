@@ -21,6 +21,9 @@ def main() -> None:
     assert Path(ROOT / "index.html").is_file()
     assert Path(ROOT / "assets" / "app.js").is_file()
     assert Path(ROOT / "assets" / "styles.css").is_file()
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    for forbidden in ("礼物", "吉普赛", "gift", "gypsy"):
+        assert forbidden.lower() not in html.lower()
     assert len(data["nav"]) == 2160
     assert len(data["trades"]) == 1657
     assert len(data["rebalances"]) == 108

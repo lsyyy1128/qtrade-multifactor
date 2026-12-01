@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="A 股多因子策略研究台：策略逻辑、回测实验、稳健性检验与可追溯证据。"
+      content="多因子选股与趋势择时量化研究台：策略逻辑、回测实验、稳健性检验与可追溯证据。"
     />
     <meta name="theme-color" content="#102523" />
-    <title>QTrade Research Lab | 多因子策略研究台</title>
+    <title>多因子选股与趋势择时量化研究台</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102523'/%3E%3Cpath d='M18 18h20a8 8 0 0 1 8 8v20H26a8 8 0 0 1-8-8V18Zm8 8v12a4 4 0 0 0 4 4h8V26H26Z' fill='%233fc5ae'/%3E%3C/svg%3E"
@@ -114,17 +114,17 @@
 
     <div class="app-shell">
       <aside class="sidebar" id="sidebar">
-        <a class="brand" href="#overview" aria-label="QTrade Research Lab 首页">
+        <a class="brand" href="#overview" aria-label="多因子选股与趋势择时量化研究台首页">
           <span class="brand-mark">Q</span>
           <span class="brand-copy">
-            <strong>QTrade</strong>
-            <small>Research Lab</small>
+            <strong>多因子研究台</strong>
+            <small>量化策略研究</small>
           </span>
         </a>
 
         <div class="side-version">
           <span>策略版本</span>
-          <strong>MF-300 / v2</strong>
+          <strong>多因子稳健策略 v2</strong>
           <small>2018.01 — 2026.11</small>
         </div>
 
@@ -168,7 +168,7 @@
       <div class="mobile-head">
         <a class="mobile-brand" href="#overview">
           <span class="brand-mark">Q</span>
-          <span>QTrade Research</span>
+          <span>多因子研究台</span>
         </a>
         <button class="icon-button" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false">
           <svg class="icon"><use href="#i-menu"></use></svg>
@@ -180,7 +180,7 @@
           <div class="topbar-title">
             <span id="page-kicker">投研总览</span>
             <span class="topbar-separator"></span>
-            <span>多因子策略研究台</span>
+            <span>多因子选股与趋势择时研究台</span>
           </div>
           <div class="topbar-actions">
             <span class="asof"><svg class="icon"><use href="#i-calendar"></use></svg> 数据冻结 2026-11-27</span>
@@ -196,7 +196,7 @@
             <div class="view-heading">
               <div>
                 <p class="eyebrow">A-SHARE MULTI-FACTOR RESEARCH</p>
-                <h1>多因子策略研究台</h1>
+                <h1>多因子选股与趋势择时研究台</h1>
                 <p class="view-deck">
                   动态流动性股票池 · 低换手 / 低波动选股 · 沪深 300 趋势仓位 · 成本与成交约束逐笔入账
                 </p>
@@ -235,6 +235,34 @@
                 <div class="metric-bar"><span id="metric-sharpe-bar"></span></div>
               </article>
             </div>
+
+            <section class="screenshot-deck">
+              <div class="screenshot-deck__head">
+                <div>
+                  <p class="eyebrow">RESEARCH EVIDENCE</p>
+                  <h2>研究证据截图</h2>
+                </div>
+                <a href="evidence/reproduction.png" target="_blank" rel="noopener">打开完整证据</a>
+              </div>
+              <div class="screenshot-deck__grid">
+                <a href="evidence/reproduction.png" target="_blank" rel="noopener">
+                  <img src="evidence/reproduction.png" alt="完整回测复现截图" loading="lazy" />
+                  <span><strong>完整回测复现</strong><small>指标与逐字节一致性</small></span>
+                </a>
+                <a href="evidence/experiments.png" target="_blank" rel="noopener">
+                  <img src="evidence/experiments.png" alt="策略实验截图" loading="lazy" />
+                  <span><strong>策略实验</strong><small>11 组样本内方案</small></span>
+                </a>
+                <a href="evidence/scenario.png" target="_blank" rel="noopener">
+                  <img src="evidence/scenario.png" alt="参数情景截图" loading="lazy" />
+                  <span><strong>参数情景</strong><small>资本、成本与仓位</small></span>
+                </a>
+                <a href="evidence/robustness.png" target="_blank" rel="noopener">
+                  <img src="evidence/robustness.png" alt="稳健性证据截图" loading="lazy" />
+                  <span><strong>稳健性证据</strong><small>样本外与内核审计</small></span>
+                </a>
+              </div>
+            </section>
 
             <div class="dashboard-grid dashboard-grid--primary">
               <section class="panel chart-panel">

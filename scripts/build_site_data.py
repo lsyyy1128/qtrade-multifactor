@@ -196,7 +196,7 @@ def build_payload() -> dict:
                 "strategyExperiments": "output/analysis_v2/策略实验对比.png",
                 "factorOrthogonalization": "output/analysis_v2/因子正交化对比.png",
                 "outOfSampleFailure": "output/analysis_v2/样本外失效对照.png",
-                "finalReport": "docs/量化交易课程最终技术报告_v2.docx",
+                "finalReport": "docs/量化交易系统技术部分报告_v2.docx",
             },
         },
     }

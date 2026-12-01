@@ -1,4 +1,4 @@
-"""Offline web server and recomputation API for QTrade Research Lab.
+"""多因子选股与趋势择时量化研究台的离线服务与情景计算 API。
 
 The site remains usable when index.html is opened directly. When this server is
 running, the same scenario engine executes in Python and the browser calls it
@@ -390,13 +390,13 @@ class ResearchLabHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="QTrade Research Lab")
+    parser = argparse.ArgumentParser(description="多因子选股与趋势择时量化研究台")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), ResearchLabHandler)
     url = f"http://127.0.0.1:{args.port}/"
-    print(f"QTrade Research Lab: {url}")
+    print(f"多因子选股与趋势择时量化研究台: {url}")
     print("Press Ctrl+C to stop.")
     if not args.no_browser:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()

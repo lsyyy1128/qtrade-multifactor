@@ -1015,6 +1015,83 @@ button {
   font-size: 9px;
 }
 
+.screenshot-deck {
+  margin-top: 18px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.screenshot-deck__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.screenshot-deck__head h2 {
+  margin: 3px 0 0;
+  font-size: 18px;
+}
+
+.screenshot-deck__head > a {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.screenshot-deck__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.screenshot-deck__grid > a {
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  background: #f7faf9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.screenshot-deck__grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.screenshot-deck__grid span {
+  display: block;
+  padding: 10px 11px;
+}
+
+.screenshot-deck__grid strong,
+.screenshot-deck__grid small {
+  display: block;
+}
+
+.screenshot-deck__grid strong {
+  font-size: 12px;
+}
+
+.screenshot-deck__grid small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+@media (max-width: 980px) {
+  .screenshot-deck__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .segmented {
   display: inline-flex;
   padding: 2px;
