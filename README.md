@@ -39,6 +39,12 @@
 
 一句话：**在“什么时候该重仓”和“重仓时该买什么”两个问题上分别做量化决策，并与沪深 300 做同口径对比。**
 
+## 结果预览
+
+![策略与基准归一化净值](output/nav_compare.png)
+
+结果文件同时保留在 `output/`。其中 `nav.csv`、`trades.csv`、`metrics.json`、`config_used.json` 与 `configs/final.json` 的 SHA256 已登记在 `data/manifests/output_sha256.sha256`，可用 `python scripts/verify_artifacts.py` 复核。
+
 ## 2. 快速开始
 
 仓库公开，直接 clone：**https://github.com/lsyyy1128/qtrade-multifactor**
