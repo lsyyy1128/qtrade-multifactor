@@ -47,6 +47,18 @@ class MultiFactorStrategy:
         ma_win = cfg.timing.ma_window
         self.ma = self.bench.rolling(ma_win, min_periods=ma_win).mean()
         self.ma_slope = self.ma - self.ma.shift(cfg.timing.ma_slope_lag)
+        gap = self.bench / self.ma - 1.0
+        slope = self.ma / self.ma.shift(cfg.timing.ma_slope_lag) - 1.0
+        lookback = max(60, ma_win)
+        gap_z = (gap - gap.rolling(lookback, min_periods=60).mean()) / \
+                gap.rolling(lookback, min_periods=60).std(ddof=0)
+        slope_z = (slope - slope.rolling(lookback, min_periods=60).mean()) / \
+                  slope.rolling(lookback, min_periods=60).std(ddof=0)
+        self.trend_score = 0.5 * np.tanh(gap_z) + 0.5 * np.tanh(slope_z)
+        self.realized_vol = self.bench.pct_change(fill_method=None).rolling(
+            cfg.timing.vol_window,
+            min_periods=max(5, cfg.timing.vol_window // 2),
+        ).std() * np.sqrt(252)
 
     # ------------------------------------------------------------------ #
     # 1. 可交易股票池
@@ -91,6 +103,18 @@ class MultiFactorStrategy:
         t = self.cfg.timing
         if not t.enabled:
             return t.exposure_on
+        if t.mode == "continuous":
+            score = self.trend_score.iloc[i]
+            if pd.isna(score):
+                return t.min_exposure
+            exposure = t.neutral_exposure + t.trend_tilt * float(score)
+            if t.vol_target is not None:
+                realized = self.realized_vol.iloc[i]
+                if pd.notna(realized) and realized > 0:
+                    exposure *= min(1.0, t.vol_target / float(realized))
+            return float(np.clip(exposure, t.min_exposure, t.max_exposure))
+        if t.mode != "binary":
+            raise ValueError(f"未知择时模式: {t.mode}")
         px, ma = self.bench.iloc[i], self.ma.iloc[i]
         if pd.isna(px) or pd.isna(ma):
             return 0.0

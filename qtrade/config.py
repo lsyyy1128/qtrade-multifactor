@@ -36,6 +36,7 @@ class FactorCfg:
     turnover: float = 0.0                # 低换手因子权重（换手率越低得分越高）
     turnover_window: int = 20            # 换手率均值窗口
     winsorize: float = 0.01              # 横截面去极值分位（双侧各 1%）
+    orthogonalize: bool = False           # 是否对已启用因子做顺序正交化
 
 
 @dataclass
@@ -49,6 +50,13 @@ class TimingCfg:
     ma_slope_lag: int = 5                # 均线斜率的比较滞后
     exposure_on: float = 1.0             # 趋势向上时的股票仓位
     exposure_off: float = 0.0            # 趋势向下时的股票仓位（空仓避险）
+    mode: str = "binary"                 # binary=二值开关；continuous=连续方向仓位
+    neutral_exposure: float = 0.25       # 连续模式的中性仓位
+    trend_tilt: float = 0.75             # 连续模式的趋势倾斜强度
+    min_exposure: float = 0.0
+    max_exposure: float = 1.0
+    vol_target: float | None = None       # 可选年化波动率目标
+    vol_window: int = 20                 # 组合方向波动率估计窗口
 
 
 @dataclass

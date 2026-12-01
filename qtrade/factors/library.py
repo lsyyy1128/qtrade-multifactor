@@ -103,35 +103,62 @@ def composite_score(
     合成方式：各因子先横截面标准化，再按配置权重线性加权。
     权重为 0 的因子不参与计算，避免用 fillna(0) 稀释得分。
     """
-    parts = []
+    components: list[tuple[str, float, pd.Series]] = []
     if cfg.momentum != 0:
         mom = 0.5 * preprocess(panels["mom_short"].iloc[i], cfg.winsorize) + \
               0.5 * preprocess(panels["mom_long"].iloc[i], cfg.winsorize)
-        parts.append(cfg.momentum * mom.fillna(0.0))
+        components.append(("momentum", cfg.momentum, mom))
     if cfg.low_vol != 0:
-        parts.append(cfg.low_vol * preprocess(panels["low_vol"].iloc[i], cfg.winsorize).fillna(0.0))
+        components.append((
+            "low_vol",
+            cfg.low_vol,
+            preprocess(panels["low_vol"].iloc[i], cfg.winsorize),
+        ))
     if cfg.value != 0:
-        parts.append(cfg.value * preprocess(panels["value"].iloc[i], cfg.winsorize).fillna(0.0))
+        components.append((
+            "value",
+            cfg.value,
+            preprocess(panels["value"].iloc[i], cfg.winsorize),
+        ))
     if cfg.reversal != 0:
-        parts.append(cfg.reversal * preprocess(panels["reversal"].iloc[i], cfg.winsorize).fillna(0.0))
+        components.append((
+            "reversal",
+            cfg.reversal,
+            preprocess(panels["reversal"].iloc[i], cfg.winsorize),
+        ))
     if cfg.turnover != 0:
-        parts.append(cfg.turnover * preprocess(panels["turnover"].iloc[i], cfg.winsorize).fillna(0.0))
-
-    score = sum(parts) if parts else pd.Series(0.0, index=eligible.index)
+        components.append((
+            "turnover",
+            cfg.turnover,
+            preprocess(panels["turnover"].iloc[i], cfg.winsorize),
+        ))
 
     # 只要求“实际启用”的因子齐全，避免权重为 0 的因子仍影响股票池。
     valid = eligible.copy()
-    required_panels: list[str] = []
-    if cfg.momentum != 0:
-        required_panels.extend(["mom_short", "mom_long"])
-    if cfg.low_vol != 0:
-        required_panels.append("low_vol")
-    if cfg.value != 0:
-        required_panels.append("value")
-    if cfg.reversal != 0:
-        required_panels.append("reversal")
-    if cfg.turnover != 0:
-        required_panels.append("turnover")
-    for name in required_panels:
-        valid &= panels[name].iloc[i].notna()
+    for _, _, values in components:
+        valid &= values.notna()
+
+    if not components:
+        return pd.Series(0.0, index=eligible.index).where(valid)
+
+    if not cfg.orthogonalize:
+        score = sum(weight * values.fillna(0.0) for _, weight, values in components)
+        return score.where(valid)
+
+    # 按固定顺序做横截面残差化，消除后续因子可由前序因子解释的部分。
+    score = pd.Series(0.0, index=eligible.index)
+    basis: list[pd.Series] = []
+    for _, weight, values in components:
+        current = values.where(valid).dropna()
+        if basis:
+            design = pd.concat(basis, axis=1).reindex(current.index)
+            x = design.to_numpy(dtype=float)
+            y = current.to_numpy(dtype=float)
+            beta, *_ = np.linalg.lstsq(x, y, rcond=None)
+            residual = pd.Series(y - x @ beta, index=current.index)
+            current = preprocess(residual, cfg.winsorize)
+            if current.isna().any():
+                current = residual
+        basis.append(current)
+        score = score.add(weight * current, fill_value=0.0)
     return score.where(valid)
