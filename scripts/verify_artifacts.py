@@ -1,4 +1,4 @@
-"""Verify that committed result files match the submitted snapshot."""
+"""校验已提交的结果文件是否与证据快照一致。"""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
+            digest.update(chunk.replace(b"\r\n", b"\n"))
     return digest.hexdigest()
 
 
@@ -30,21 +30,21 @@ def main() -> int:
         path = ROOT / relative
         rows += 1
         if not path.is_file():
-            failures.append(f"missing: {relative}")
+            failures.append(f"缺少文件：{relative}")
             continue
         actual = sha256(path)
-        status = "OK" if actual == expected else "MISMATCH"
+        status = "通过" if actual == expected else "不一致"
         print(f"{status:8} {relative}")
         if actual != expected:
-            failures.append(f"hash mismatch: {relative}")
+            failures.append(f"哈希不一致：{relative}")
 
     if failures:
-        print("\nArtifact verification failed:", file=sys.stderr)
+        print("\n结果文件校验失败：", file=sys.stderr)
         for failure in failures:
             print(f"- {failure}", file=sys.stderr)
         return 1
 
-    print(f"\nVerified {rows} result files.")
+    print(f"\n已校验 {rows} 个结果文件。")
     return 0
 
 

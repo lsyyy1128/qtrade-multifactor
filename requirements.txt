@@ -1,10 +1,4 @@
-# Runtime and test dependencies for Python >= 3.10.
 pandas>=2.0
 numpy>=1.24
 matplotlib>=3.7
 pytest>=8.0
-
-# Data download uses urllib from the standard library and pandas.
-# The backtest engine is implemented with pandas/numpy only.
-# baostock/akshare are optional cross-check tools and are not required.
-# python-docx is only needed by scripts/md_to_docx.py.
