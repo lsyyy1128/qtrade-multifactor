@@ -1,7 +1,20 @@
 # A 股多因子选股 + 趋势择时量化交易系统（qtrade）
 
-> 量化交易课程分组项目 · 成员 1 主责交付（策略设计 / 信号生成 / 回测引擎 / 系统集成）
+> 量化交易课程分组项目 · 数据接入、策略设计、回测引擎、结果分析与展示
 > 全程 Python + pandas 手写实现，**未套用 backtrader / zipline 等现成回测框架**，策略与回测逻辑逐行可解释。
+
+## 团队分工
+
+本仓库按完整小组项目组织，四名成员共同完成数据、策略、回测、分析、报告与汇报：
+
+| 成员 | 主要职责 | 主要交付 |
+|---|---|---|
+| 成员一 | 策略设计、信号生成、回测引擎、系统集成 | `qtrade/strategy/`、`qtrade/engine/`、`qtrade/cli.py` |
+| 成员二 | 数据接入、数据质量、指标与结果输出 | `scripts/download_data.py`、`qtrade/data/`、`qtrade/analytics/` |
+| 成员三 | 技术报告、结果复核、图表与结论整理 | 技术报告、结果核对、图表说明 |
+| 成员四 | PPT、现场演示、答辩组织 | 汇报材料、演示脚本、答辩分工 |
+
+所有成员均需理解策略规则、回测口径和主要结果，并能解释 AI 辅助使用范围。
 
 ## 1. 这个系统做什么
 
@@ -24,9 +37,11 @@
 
 一句话：**在“什么时候该重仓”和“重仓时该买什么”两个问题上分别做量化决策，并与沪深 300 做同口径对比。**
 
-## 2. 快速开始（一条命令复现）
+## 2. 快速开始
 
 仓库公开，直接 clone：**https://github.com/lsyyy1128/qtrade-multifactor**
+
+原始行情约 1 GB，不纳入 Git。首次运行需要先从公开接口下载，并完成价格尺度校准；数据准备完成后，可用一条命令重新运行完整回测。
 
 ```bash
 # 0) 拿到代码
@@ -39,9 +54,14 @@ pip install -r requirements.txt
 # 2) 抓数据（约 5-8 分钟，抓完冻结在 data/raw，之后回测不再联网）
 python scripts/download_data.py
 
-# 3) 跑回测（约 1-2 分钟，输出到 output/）
-python run_backtest.py --config configs/final.json   # 复现本 README 报告的数字
+# 3) 把后复权价格尺度校准到真实价位，不改变收益率
+python scripts/rescale_prices.py
+
+# 4) 跑最终版本回测（约 1-2 分钟，输出到 output/）
+python run_backtest.py --config configs/final.json
 ```
+
+`download_data.py` 抓取的是东方财富公开接口数据。公开接口可能随数据更新而调整复权尺度，因此重新下载后应重新生成并核对 `output/`；本仓库保留的结果文件对应提交时的数据快照。
 
 输出文件：
 
@@ -59,7 +79,7 @@ python run_backtest.py --config configs/final.json   # 复现本 README 报告�
 其他命令：
 
 ```bash
-python run_backtest.py --grid                 # 先做样本内参数网格寻优，再跑最终版本
+python run_backtest.py --grid                 # 只做样本内参数网格寻优，最优配置写入 output/grid_best.json
 python scripts/experiments.py                 # 策略/参数对照实验（只输出样本内指标）
 python scripts/factor_report.py               # 因子 Rank IC / 分组收益检验
 python scripts/verify_engine.py               # 引擎自检（未来函数截断检验 + 随机对照 + 向量化复算）
@@ -129,6 +149,13 @@ python scripts/md_to_docx.py                  # 把 docs/*.md 转成 Word（给�
 | 时间范围 | 2015-01-05 ~ 2026-11-27（2015-2017 用于因子预热，回测从 2018 开始） |
 | 基准 | 沪深 300 价格指数（sh.000300）；另附中证 500 供讨论 |
 
+数据缓存与复现：
+
+- 原始 CSV 写入 `data/raw/`，面板缓存写入 `data/processed/market.pkl`，两者均不入库。
+- 回测优先读取 `market.pkl`；若该缓存存在，可不重新联网即可重复运行同一份冻结数据。
+- 重新抓取数据后必须执行 `scripts/rescale_prices.py`，再运行最终回测。
+- 数据源、抓取区间、复权方式与质量统计详见 `docs/数据说明与数据质量报告.md`。
+
 ## 7. 参考与边界（借鉴了什么、没抄什么）
 
 设计上参考了以下开源项目的**架构思路**，代码全部自行实现：
@@ -149,6 +176,7 @@ python scripts/md_to_docx.py                  # 把 docs/*.md 转成 Word（给�
    报告的“结论”部分同时给出与等权组合的对照，用于剥离这一口径差。
 3. **涨跌停撮合**：用当日涨跌幅 ±9.5% 近似判断能否成交，未处理一字板排队。
 4. **参数**：由样本内网格搜索确定，存在过拟合风险；样本外仅验证一次，区间约 3 年，统计显著性有限。
+5. **公开接口复现**：行情数据不随仓库提交。相同代码、配置和冻结数据可重复运行；重新抓取公开数据后，复权尺度变化可能造成小幅结果差异。
 
 ## 9. 目录结构
 

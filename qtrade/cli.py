@@ -1,7 +1,7 @@
 """命令行入口：一条命令完成「读数据 → 生成信号 → 回测 → 出指标 → 出图 → 出报告」。
 
-    python run_backtest.py --config configs/base.json
-    python run_backtest.py --config configs/base.json --grid     # 样本内参数寻优
+    python run_backtest.py --config configs/final.json
+    python run_backtest.py --config configs/final.json --grid  # 样本内参数寻优
 """
 
 from __future__ import annotations
@@ -26,14 +26,37 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 # --------------------------------------------------------------------------- #
-def run_once(cfg: Config, rebuild: bool = False) -> tuple[BacktestResult, dict]:
+def run_once(
+    cfg: Config,
+    rebuild: bool = False,
+    full_stats: bool = True,
+) -> tuple[BacktestResult, dict]:
     benches = sorted({cfg.timing.benchmark, *cfg.benchmarks})
     market = load_market(ROOT / cfg.data_dir, benchmarks=benches, cache=not rebuild)
     market = market.slice("2014-01-01", cfg.backtest.end_date)
     strategy = MultiFactorStrategy(market, cfg)
     result = BacktestEngine(market, strategy, cfg).run()
-    stats = compute_stats(result, cfg)
+    if full_stats:
+        stats = compute_stats(result, cfg)
+    else:
+        stats = {
+            "config_name": cfg.name,
+            "benchmark": result.benchmark_name,
+            "in_sample": compute_in_sample_stats(result, cfg),
+        }
     return result, stats
+
+
+def compute_in_sample_stats(result: BacktestResult, cfg: Config) -> dict:
+    """网格寻优专用：只计算样本内指标，不读取样本外区间。"""
+    b = cfg.backtest
+    return period_metrics(
+        result.nav,
+        result.bench_nav,
+        *b.in_sample,
+        b.rf_annual,
+        b.trading_days,
+    )
 
 
 def compute_stats(result: BacktestResult, cfg: Config) -> dict:
@@ -132,31 +155,42 @@ def grid_search(base: Config) -> tuple[Config, pd.DataFrame]:
     """样本内网格寻优：只看 IS 表现，样本外一律留到最终版本才看一次。"""
     grid = {
         "top_n": [15, 20, 30],
-        "mom_long": [60, 120],
         "ma_window": [60, 120],
     }
+    search_momentum = base.factor.momentum != 0
+    if search_momentum:
+        grid["mom_long"] = [60, 120]
+
     rows = []
-    for top_n, mom_long, ma_window in itertools.product(*grid.values()):
+    for values in itertools.product(*grid.values()):
+        params = dict(zip(grid, values))
+        top_n = int(params["top_n"])
+        ma_window = int(params["ma_window"])
         cfg = Config.from_dict(base.to_dict())
-        cfg.name = f"grid_top{top_n}_mom{mom_long}_ma{ma_window}"
+        mom_suffix = f"_mom{params['mom_long']}" if search_momentum else ""
+        cfg.name = f"grid_top{top_n}{mom_suffix}_ma{ma_window}"
         cfg.strategy.top_n = top_n
-        cfg.factor.mom_long = mom_long
         cfg.timing.ma_window = ma_window
+        if search_momentum:
+            cfg.factor.mom_long = int(params["mom_long"])
         t0 = time.time()
         try:
-            _, stats = run_once(cfg)
+            _, stats = run_once(cfg, full_stats=False)
         except Exception as exc:                     # noqa: BLE001
             print(f"  {cfg.name} 失败: {exc}")
             continue
         is_m = stats["in_sample"]["strategy"]
         # 寻优只看样本内，样本外结果不参与选参（纪律：样本外只在最终版本看一次）
-        rows.append({
-            "config": cfg.name, "top_n": top_n, "mom_long": mom_long,
+        row = {
+            "config": cfg.name, "top_n": top_n,
             "ma_window": cfg.timing.ma_window,
             "is_cagr": is_m["cagr"], "is_sharpe": is_m["sharpe"],
             "is_mdd": is_m["max_drawdown"], "is_excess_cagr": stats["in_sample"]["excess_cagr"],
             "seconds": round(time.time() - t0, 1),
-        })
+        }
+        if search_momentum:
+            row["mom_long"] = int(params["mom_long"])
+        rows.append(row)
         print(f"  {cfg.name}: IS Sharpe={is_m['sharpe']:.2f} CAGR={is_m['cagr']:.2%} "
               f"({rows[-1]['seconds']}s)")
 
@@ -170,7 +204,8 @@ def grid_search(base: Config) -> tuple[Config, pd.DataFrame]:
     best = Config.from_dict(base.to_dict())
     row = df.iloc[0]
     best.strategy.top_n = int(row["top_n"])
-    best.factor.mom_long = int(row["mom_long"])
+    if search_momentum:
+        best.factor.mom_long = int(row["mom_long"])
     best.timing.ma_window = int(row["ma_window"])
     best.name = str(best_name)
     return best, df
@@ -179,7 +214,7 @@ def grid_search(base: Config) -> tuple[Config, pd.DataFrame]:
 # --------------------------------------------------------------------------- #
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="多因子选股 + 趋势择时 回测系统")
-    ap.add_argument("--config", default="configs/base.json")
+    ap.add_argument("--config", default="configs/final.json")
     ap.add_argument("--out", default=None, help="输出目录（默认取配置里的 output_dir）")
     ap.add_argument("--rebuild-data", action="store_true", help="忽略数据缓存重建面板")
     ap.add_argument("--grid", action="store_true", help="先在样本内做参数网格寻优")
@@ -193,8 +228,8 @@ def main(argv: list[str] | None = None) -> int:
         best, df = grid_search(cfg)
         out_dir.mkdir(parents=True, exist_ok=True)
         df.to_csv(out_dir / "grid_results.csv", index=False, encoding="utf-8-sig")
-        best.dump(ROOT / "configs" / "best.json")
-        print(f"最优参数已写入 configs/best.json，最终回测使用该配置\n")
+        best.dump(out_dir / "grid_best.json")
+        print(f"最优参数已写入 {out_dir / 'grid_best.json'}，最终回测使用该配置\n")
         cfg = best
 
     print(f"=== 回测 {cfg.name} | {cfg.backtest.start_date} ~ {cfg.backtest.end_date} ===")
