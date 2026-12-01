@@ -97,3 +97,7 @@ qtrade-research-lab/
 完整策略、回测、数据抓取和验证代码：
 
 `https://github.com/lsyyy1128/qtrade-multifactor`
+
+无法访问 GitHub 网页时，可使用完整仓库 ZIP：
+
+`https://codeload.github.com/lsyyy1128/qtrade-multifactor/zip/refs/heads/main`

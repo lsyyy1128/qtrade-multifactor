@@ -94,6 +94,12 @@ python web/qtrade-research-lab/server.py
 
 原始行情约 1 GB，不纳入 Git。首次运行需要先从公开接口下载，并完成价格尺度校准；数据准备完成后，可用一条命令重新运行完整回测。
 
+如果当前网络无法访问 `github.com`，可使用以下备用入口：
+
+- 完整仓库 ZIP：`https://codeload.github.com/lsyyy1128/qtrade-multifactor/zip/refs/heads/main`
+- README 原始文件：`https://raw.githubusercontent.com/lsyyy1128/qtrade-multifactor/main/README.md`
+- GitHub API：`https://api.github.com/repos/lsyyy1128/qtrade-multifactor`
+
 ```bash
 # 0) 拿到代码
 git clone https://github.com/lsyyy1128/qtrade-multifactor.git

@@ -46,7 +46,7 @@ def test_no_lookahead(market, cfg, checks: int = 3) -> bool:
         same = w1.round(8).equals(w2.round(8))
         diff = np.abs(w1.subtract(w2, fill_value=0)).max() if not same else 0.0
         print(f"  {dates[i].date()}  持仓 {len(w1)} 只  最大权重差异 {diff:.2e}  "
-              f"{'一致 ✓' if same else '不一致 ✗'}")
+              f"{'一致' if same else '不一致'}")
         ok &= same
     return ok
 
@@ -113,7 +113,7 @@ def test_vectorized(market, cfg) -> None:
 
 
 def main() -> int:
-    cfg = Config.load(ROOT / "configs" / "best.json")
+    cfg = Config.load(ROOT / "configs" / "final.json")
     print("加载行情 ...")
     market = load_market(ROOT / cfg.data_dir, benchmarks=[cfg.timing.benchmark])
     market = market.slice("2014-01-01", cfg.backtest.end_date)
@@ -121,7 +121,7 @@ def main() -> int:
     ok = test_no_lookahead(market, cfg)
     test_random_control(market, cfg)
     test_vectorized(market, cfg)
-    print("\n结论：", "截断检验通过，信号不依赖未来数据 ✓" if ok else "存在未来函数 ✗，需修复")
+    print("\n结论：", "截断检验通过，信号不依赖未来数据" if ok else "存在未来函数，需修复")
     return 0 if ok else 1
 
 

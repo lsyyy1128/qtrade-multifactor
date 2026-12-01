@@ -24,6 +24,8 @@ jobs:
         run: python -m pytest -q
       - name: 校验结果文件哈希
         run: python scripts/verify_artifacts.py
+      - name: 校验文档本地链接
+        run: python scripts/verify_links.py
       - name: 重建研究台数据
         run: python scripts/build_site_data.py
       - name: 校验可视化研究台

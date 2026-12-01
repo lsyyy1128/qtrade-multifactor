@@ -157,11 +157,18 @@ def build_payload() -> dict:
             },
             "randomControl": {
                 "status": "passed",
-                "randomTotalReturn": -0.3093,
+                "randomTotalReturn": -0.3114,
                 "benchmarkTotalReturn": -0.006,
-                "randomMaxDrawdown": -0.5269,
+                "randomMaxDrawdown": -0.5121,
                 "title": "随机选股对照",
                 "detail": "相同股票池与择时规则下，随机抽取 30 只的累计收益显著低于策略。",
+            },
+            "vectorRecompute": {
+                "status": "expected",
+                "sampleCumulative": 0.0085,
+                "engineCumulative": 0.0308,
+                "title": "独立向量化复算",
+                "detail": "差额来自整手取整、仓位漂移与调仓日未成交。",
             },
             "reproduction": {
                 "status": "passed",
