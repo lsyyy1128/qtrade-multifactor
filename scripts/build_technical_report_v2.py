@@ -133,6 +133,7 @@ def _table(doc: Document, headers: list[str], rows: list[list[str]],
         _shade(cell, DARK_BLUE)
         _set_cell_text(cell, header, bold=True, color=RGBColor(255, 255, 255),
                        align=WD_ALIGN_PARAGRAPH.CENTER)
+        cell.paragraphs[0].paragraph_format.keep_with_next = True
     header_tr_pr = table.rows[0]._tr.get_or_add_trPr()
     repeat = OxmlElement("w:tblHeader")
     repeat.set(qn("w:val"), "true")
@@ -604,6 +605,10 @@ dates -> eligible universe -> factor panels
         ],
         widths=[5.0, 11.0],
     )
+    _paragraph(
+        doc,
+        "项目由组长统筹需求拆解、开发优先级、结果验收和最终提交，初始数据清洗与 Git 仓库初始化由小组协作完成。数据口径、策略逻辑、回测结果、研究台和报告由全体成员共同复核。答辩以团队共同成果和协作过程为主线，不展开个人交付清单。",
+    )
     doc.add_heading("第十章 AI 辅助与人工校验", level=1)
     _table(
         doc,
@@ -655,7 +660,8 @@ scripts/
         """,
     )
 
-    doc.add_heading("附录 B 结果文件", level=1)
+    appendix_b = doc.add_heading("附录 B 结果文件", level=1)
+    appendix_b.paragraph_format.page_break_before = True
     _table(
         doc,
         ["文件", "内容"],
