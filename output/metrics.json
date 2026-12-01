@@ -1,5 +1,5 @@
 {
-  "config_name": "multifactor-liquidity300-v1",
+  "config_name": "multifactor-liquidity300-v2-robust",
   "benchmark": "sh.000300",
   "full": {
     "strategy": {
@@ -205,7 +205,8 @@
       "reversal_window": 20,
       "turnover": 0.5,
       "turnover_window": 20,
-      "winsorize": 0.01
+      "winsorize": 0.01,
+      "orthogonalize": false
     },
     "timing": {
       "enabled": true,
@@ -214,7 +215,14 @@
       "require_ma_up": true,
       "ma_slope_lag": 5,
       "exposure_on": 1.0,
-      "exposure_off": 0.0
+      "exposure_off": 0.0,
+      "mode": "binary",
+      "neutral_exposure": 0.25,
+      "trend_tilt": 0.75,
+      "min_exposure": 0.0,
+      "max_exposure": 1.0,
+      "vol_target": null,
+      "vol_window": 20
     },
     "universe": {
       "pool": "liquidity_top",

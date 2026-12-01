@@ -45,11 +45,20 @@
 
 结果文件同时保留在 `output/`。其中 `nav.csv`、`trades.csv`、`metrics.json`、`config_used.json` 与 `configs/final.json` 的 SHA256 已登记在 `data/manifests/output_sha256.sha256`，可用 `python scripts/verify_artifacts.py` 复核。
 
+## 研究结论
+
+本轮在 `output/analysis_v2/` 完成 11 组策略实验和完整因子诊断。正交化和连续方向仓位虽能提高样本内夏普，但两个进入样本外检验的方案分别出现 -2.10% 和 -0.10% 的年化收益，未通过样本外验证。
+
+因此正式配置升级为 `multifactor-liquidity300-v2-robust`，保留低换手、低波动和 MA60 二值择时。低换手与低波动的平均相关系数为 0.786，正交化后低波动的 IC_IR 从 0.429 降至 0.063，说明正交化剥离了有效信息而非只去除噪声。
+
+详细实验、成本压力、CAPM 归因和 Bootstrap 见 [实验研究](docs/实验研究_v2.md)。
+
 ## 设计文档与证据
 
 | 文档 | 内容 |
 |---|---|
 | [文档导航](docs/README.md) | 当前有效文档、最终结果与历史草稿的区分 |
+| [增强实验研究](docs/实验研究_v2.md) | 11 组策略实验、因子诊断、样本外失效与最终决策 |
 | [模型卡](docs/模型卡.md) | 模型目标、规则、假设、局限和验证设计 |
 | [决策记录](docs/决策记录.md) | 因子修复、复现验证、数据口径和成交时序决策 |
 | [验收矩阵](docs/验收矩阵.md) | 作业要求、实现位置、测试和截图证据对应关系 |
@@ -58,8 +67,25 @@
 | [逻辑修复截图](docs/证据/逻辑修复前后.png) | 零权重因子依赖修复前后的指标变化 |
 | [GitHub Actions 截图](docs/证据/GitHub-Actions成功.png) | 远端自动测试成功证据 |
 | [截图索引](docs/证据/截图索引.md) | 每张证据图的内容、来源和重新生成方式 |
+| [离线研究台](web/qtrade-research-lab/README.md) | v2 可视化、参数情景、实验散点、结果导出与证据下载 |
 
 ![测试与校验](docs/证据/测试与校验.png)
+
+## 可视化研究台
+
+仓库内置离线研究台，可直接打开：
+
+```text
+web/qtrade-research-lab/index.html
+```
+
+推荐启动本地服务：
+
+```powershell
+python web/qtrade-research-lab/server.py
+```
+
+浏览器打开 `http://127.0.0.1:8765/`，可查看 v2 策略逻辑、参数情景回测、11 组实验、稳健性、系统架构和数据证据，并导出 CSV、JSON 或证据包。
 
 ## 2. 快速开始
 

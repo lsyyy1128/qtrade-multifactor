@@ -1,5 +1,6 @@
 {
   "校验日期": "2026-12-01",
+  "配置": "multifactor-liquidity300-v2-robust",
   "执行命令": "python run_backtest.py --config configs/final.json --out output/rerun_check",
   "行情缓存SHA256": "aaeb8ea512054eb0f9ac7801b025205fe91955086db141a95891cb6800b18081",
   "行情规模": {
@@ -24,8 +25,8 @@
   "统一换行后SHA256": {
     "output/nav.csv": "858608daa758bb16c710a222f87337c8952ba1ffb3a6f8f01e023be3346db0f7",
     "output/trades.csv": "e44bf56014ac11a09598e529f518c360a00e6ac8ef19b44dceaf813c7a9b2ba2",
-    "output/metrics.json": "943f16ad16fcde67ec9b84f35998f13eb12d94d062517c47f15dfeba3e842e88",
-    "output/config_used.json": "9ab4a4561c844386d758bbaa3cd90f1e24ee23e5fc5913d774ca6275e68f2eb1"
+    "output/metrics.json": "219d1493c36a2739a79dc1a5c2c20c26583ddd6d203ebe658e1276df55f89f2b",
+    "output/config_used.json": "4f51279e7b99074ca29c68ab3e545937518a85c2b58007ef20837c17842e1742"
   },
   "说明": [
     "原始结果使用 LF，Windows 复跑文件使用 CRLF。",

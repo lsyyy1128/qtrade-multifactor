@@ -1,0 +1,77 @@
+{
+  "name": "grid_top30_ma60",
+  "universe": {
+    "pool": "liquidity_top",
+    "pool_size": 300,
+    "liquidity_window": 60,
+    "min_history_days": 250,
+    "min_avg_amount": 30000000,
+    "exclude_st": true,
+    "max_weight": 0.08
+  },
+  "factor": {
+    "momentum": 0.0,
+    "low_vol": 0.5,
+    "value": 0.0,
+    "reversal": 0.0,
+    "mom_short": 20,
+    "mom_long": 60,
+    "vol_window": 60,
+    "reversal_window": 20,
+    "turnover": 0.5,
+    "turnover_window": 20,
+    "winsorize": 0.01,
+    "orthogonalize": false
+  },
+  "timing": {
+    "enabled": true,
+    "benchmark": "sh.000300",
+    "ma_window": 60,
+    "require_ma_up": true,
+    "ma_slope_lag": 5,
+    "exposure_on": 1.0,
+    "exposure_off": 0.0,
+    "mode": "binary",
+    "neutral_exposure": 0.25,
+    "trend_tilt": 0.75,
+    "min_exposure": 0.0,
+    "max_exposure": 1.0,
+    "vol_target": null,
+    "vol_window": 20
+  },
+  "strategy": {
+    "top_n": 30,
+    "rebalance_days": 20,
+    "stop_loss": null,
+    "hold_buffer": 1.0
+  },
+  "cost": {
+    "commission": 0.00025,
+    "min_commission": 5.0,
+    "stamp_duty": 0.0005,
+    "transfer_fee": 1e-05,
+    "slippage": 0.001,
+    "lot_size": 100
+  },
+  "backtest": {
+    "initial_capital": 1000000.0,
+    "start_date": "2018-01-01",
+    "end_date": "2026-11-28",
+    "in_sample": [
+      "2018-01-01",
+      "2022-12-31"
+    ],
+    "out_sample": [
+      "2023-01-01",
+      "2026-11-28"
+    ],
+    "rf_annual": 0.02,
+    "cash_rate": 0.02,
+    "trading_days": 252
+  },
+  "benchmarks": [
+    "sh.000300"
+  ],
+  "data_dir": "data/raw",
+  "output_dir": "output"
+}
