@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>测试与校验证据</title>
+  <style>
+    body { margin: 0; background: #f4f6f8; color: #17212b; font-family: "Microsoft YaHei", sans-serif; }
+    main { width: 1180px; margin: 36px auto; background: #fff; border: 1px solid #d9e0e6; border-radius: 10px; overflow: hidden; }
+    header { padding: 26px 34px; background: #14212d; color: #fff; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    header p { margin: 0; color: #b9c8d5; }
+    section { padding: 24px 34px; border-top: 1px solid #e7ebef; }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    pre { margin: 0; padding: 20px; background: #101820; color: #d8e6ef; border-radius: 8px; font: 15px/1.65 Consolas, monospace; white-space: pre-wrap; }
+    .ok { color: #78dba9; font-weight: 700; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { padding: 16px; border: 1px solid #dce3e8; border-radius: 8px; background: #f9fbfc; }
+    .card b { display: block; font-size: 25px; color: #176b52; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>qtrade 测试与结果校验证据</h1>
+    <p>生成日期：2026-12-01　｜　提交：359f953 之后的持续完善版本</p>
+  </header>
+  <section>
+    <h2>回测契约测试</h2>
+    <pre>$ python -m pytest -q
+.........                                                                [100%]
+<span class="ok">9 passed in 2.35s</span></pre>
+  </section>
+  <section>
+    <h2>结果文件哈希校验</h2>
+    <pre>$ python scripts/verify_artifacts.py
+通过     output/nav.csv
+通过     output/trades.csv
+通过     output/metrics.json
+通过     output/config_used.json
+通过     configs/final.json
+
+<span class="ok">已校验 5 个结果文件。</span></pre>
+  </section>
+  <section>
+    <h2>覆盖内容</h2>
+    <div class="meta">
+      <div class="card"><b>9</b>自动化测试</div>
+      <div class="card"><b>T+1</b>信号与成交分离</div>
+      <div class="card"><b>SHA256</b>结果证据绑定</div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

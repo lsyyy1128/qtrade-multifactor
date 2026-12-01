@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>因子有效性修复证据</title>
+  <style>
+    body { margin: 0; background: #eef2f5; color: #17212b; font-family: "Microsoft YaHei", sans-serif; }
+    main { width: 1120px; margin: 38px auto; background: #fff; border: 1px solid #d7e0e6; border-radius: 10px; overflow: hidden; }
+    header { padding: 28px 36px; background: #24313d; color: #fff; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    header p { margin: 0; color: #c3d0da; }
+    section { padding: 24px 36px; border-top: 1px solid #e5eaee; }
+    h2 { margin: 0 0 16px; font-size: 20px; }
+    p { line-height: 1.8; }
+    table { width: 100%; border-collapse: collapse; font-size: 17px; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid #e6ebee; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #f5f8fa; color: #405665; }
+    .old { color: #8a6262; }
+    .new { color: #176b52; font-weight: 700; }
+    .callout { padding: 16px 18px; border-left: 5px solid #2b7a62; background: #f3f8f6; line-height: 1.8; }
+    code { color: #9b3f37; background: #f4efee; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>零权重因子依赖修复证据</h1>
+    <p>修复后重新运行最终回测，并同步更新全部结果与证据</p>
+  </header>
+  <section>
+    <h2>问题</h2>
+    <div class="callout">
+      最终策略的动量权重为 0，但 <code>composite_score</code> 仍要求动量面板非空。
+      结果动量的窗口参数通过有效性掩码间接改变股票池，与“零权重因子不参与”的设计相矛盾。
+    </div>
+  </section>
+  <section>
+    <h2>修复前后指标</h2>
+    <table>
+      <tr><th>指标</th><th>修复前</th><th>修复后</th></tr>
+      <tr><td>累计收益率</td><td class="old">23.76%</td><td class="new">23.00%</td></tr>
+      <tr><td>年化收益率</td><td class="old">2.52%</td><td class="new">2.45%</td></tr>
+      <tr><td>最大回撤</td><td class="old">-15.70%</td><td class="new">-15.75%</td></tr>
+      <tr><td>夏普比率</td><td class="old">0.10</td><td class="new">0.09</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>处理结论</h2>
+    <p>新增回归测试，要求零权重动量不得剔除有效股票。修复后的结果、图表、指标、SHA256 和复现记录全部重新生成。</p>
+    <p><b>提交规范：</b>不保留旧数字作为最终结果，也不把修复描述成“无影响”。</p>
+  </section>
+</main>
+</body>
+</html>

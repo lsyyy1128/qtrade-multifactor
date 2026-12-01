@@ -9,10 +9,10 @@
     "date_end": "2026-11-27"
   },
   "reported_metrics": {
-    "total_return": 0.23757757654104794,
-    "cagr": 0.02519178961225932,
-    "max_drawdown": -0.15700932238094845,
-    "sharpe": 0.09976831402682636
+    "total_return": 0.230020581107567,
+    "cagr": 0.0244591272847092,
+    "max_drawdown": -0.157504884577721,
+    "sharpe": 0.0914656417945144
   },
   "files_compared": [
     "output/nav.csv",
@@ -20,10 +20,16 @@
     "output/metrics.json",
     "output/config_used.json"
   ],
-  "result": "identical_after_newline_normalization",
+  "result": "统一换行符后完全一致",
+  "normalized_sha256": {
+    "output/nav.csv": "858608daa758bb16c710a222f87337c8952ba1ffb3a6f8f01e023be3346db0f7",
+    "output/trades.csv": "e44bf56014ac11a09598e529f518c360a00e6ac8ef19b44dceaf813c7a9b2ba2",
+    "output/metrics.json": "943f16ad16fcde67ec9b84f35998f13eb12d94d062517c47f15dfeba3e842e88",
+    "output/config_used.json": "9ab4a4561c844386d758bbaa3cd90f1e24ee23e5fc5913d774ca6275e68f2eb1"
+  },
   "notes": [
-    "The original files use LF and newly generated Windows files use CRLF.",
-    "After normalizing CRLF to LF, all four files have identical SHA256 hashes.",
-    "The 525 MB market.pkl cache is intentionally excluded from Git."
+    "原始结果使用 LF，Windows 复跑文件使用 CRLF。",
+    "统一换行符后，四个文件的 SHA256 完全一致。",
+    "525 MB 的 market.pkl 缓存不提交到 Git。"
   ]
 }

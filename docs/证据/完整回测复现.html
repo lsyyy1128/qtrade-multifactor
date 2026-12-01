@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>完整回测复现证据</title>
+  <style>
+    body { margin: 0; background: #eef2f5; color: #17212b; font-family: "Microsoft YaHei", sans-serif; }
+    main { width: 1240px; margin: 32px auto; background: #fff; border: 1px solid #d8e0e6; border-radius: 10px; overflow: hidden; }
+    header { padding: 26px 34px; background: #0f2534; color: #fff; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    header p { margin: 0; color: #b7c7d2; }
+    section { padding: 22px 34px; border-top: 1px solid #e5eaee; }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    pre { margin: 0; padding: 18px; background: #101820; color: #d8e6ef; border-radius: 8px; font: 14px/1.6 Consolas, monospace; white-space: pre-wrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 16px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid #e4e9ed; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #f5f8fa; color: #3d5364; }
+    .ok { color: #16835f; font-weight: 700; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card { padding: 16px; border-radius: 8px; background: #f5f9f7; border: 1px solid #dce9e3; }
+    .card span { color: #60756b; font-size: 14px; }
+    .card b { display: block; margin-top: 5px; font-size: 24px; color: #176b52; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>最终版本完整回测复现证据</h1>
+    <p>数据：market.pkl（5,040 只股票，2,892 个交易日）　｜　结果：统一换行后逐字节一致</p>
+  </header>
+  <section>
+    <h2>执行命令</h2>
+    <pre>$ python run_backtest.py --config configs/final.json --out output/rerun_check
+耗时 17.5s
+
+全样本策略：累计 23.00%　年化 2.45%　最大回撤 -15.75%　夏普 0.09
+全样本基准：累计 -0.60%　年化 -0.07%　最大回撤 -45.60%　夏普 -0.01
+样本内超额：年化 +4.49%
+样本外超额：年化 +0.09%</pre>
+  </section>
+  <section>
+    <h2>关键指标</h2>
+    <div class="metrics">
+      <div class="card"><span>累计收益率</span><b>+23.00%</b></div>
+      <div class="card"><span>年化收益率</span><b>+2.45%</b></div>
+      <div class="card"><span>最大回撤</span><b>-15.75%</b></div>
+      <div class="card"><span>夏普比率</span><b>0.09</b></div>
+    </div>
+  </section>
+  <section>
+    <h2>复跑一致性</h2>
+    <table>
+      <tr><th>文件</th><th>统一换行后 SHA256</th><th>结论</th></tr>
+      <tr><td>output/nav.csv</td><td>858608da…6db0f7</td><td class="ok">完全一致</td></tr>
+      <tr><td>output/trades.csv</td><td>e44bf560…9b2ba2</td><td class="ok">完全一致</td></tr>
+      <tr><td>output/metrics.json</td><td>943f16ad…842e88</td><td class="ok">完全一致</td></tr>
+      <tr><td>output/config_used.json</td><td>9ab4a456…8f2eb1</td><td class="ok">完全一致</td></tr>
+    </table>
+  </section>
+</main>
+</body>
+</html>

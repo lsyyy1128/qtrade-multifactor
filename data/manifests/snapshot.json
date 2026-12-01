@@ -1,8 +1,8 @@
 {
-  "source": "Eastmoney public daily K-line API",
+  "source": "东方财富公开日线接口",
   "snapshot_date": "2026-11-28",
-  "frequency": "daily",
-  "stock_adjustment": "back-adjusted, fqt=2, then scaled to the latest real price",
+  "frequency": "日频",
+  "stock_adjustment": "后复权（fqt=2），再按快照端点价格做常数缩放",
   "stock_count": 5040,
   "trading_day_count": 2892,
   "date_start": "2015-01-05",
@@ -13,9 +13,10 @@
   ],
   "market_pkl_sha256": "aaeb8ea512054eb0f9ac7801b025205fe91955086db141a95891cb6800b18081",
   "raw_data_committed": false,
+  "raw_data_description": "原始行情和面板缓存因体积较大，不提交到 Git",
   "notes": [
-    "Raw CSV files and market.pkl are excluded from Git because of size.",
-    "The committed output files are the evidence snapshot for the reported results.",
-    "Re-downloading public data may change adjusted price levels and therefore lot rounding."
+    "原始 CSV 与 market.pkl 因体积较大，不提交到 Git。",
+    "仓库中的 output 文件是最终结果的证据快照。",
+    "重新下载公开数据可能改变复权价格尺度，进而影响整手取整。"
   ]
 }
