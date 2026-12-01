@@ -1,5 +1,7 @@
 # A 股多因子选股 + 趋势择时量化交易系统（qtrade）
 
+[![tests](https://github.com/lsyyy1128/qtrade-multifactor/actions/workflows/tests.yml/badge.svg)](https://github.com/lsyyy1128/qtrade-multifactor/actions/workflows/tests.yml)
+
 > 量化交易课程分组项目 · 数据接入、策略设计、回测引擎、结果分析与展示
 > 全程 Python + pandas 手写实现，**未套用 backtrader / zipline 等现成回测框架**，策略与回测逻辑逐行可解释。
 
@@ -69,6 +71,8 @@ python run_backtest.py --config configs/final.json
 
 `download_data.py` 抓取的是东方财富公开接口数据。公开接口可能随数据更新而调整复权尺度，因此重新下载后应重新生成并核对 `output/`；本仓库保留的结果文件对应提交时的数据快照。
 
+2026-12-01 已使用原始 `market.pkl` 在本地完整复跑最终版本，复跑净值、交易、指标和配置在统一换行符后与原结果逐字节一致。证据见 `data/manifests/reproduction_check.json`。
+
 输出文件：
 
 | 文件 | 内容 |
@@ -95,7 +99,7 @@ python scripts/data_quality.py                # 数据质量统计（《数据�
 python scripts/md_to_docx.py                  # 把 docs/*.md 转成 Word（给成员 3 并报告用）
 ```
 
-`tests/` 覆盖费用、指标归一化、T+1 成交、涨停不可买、网格样本内约束和 CLI 默认配置。测试不依赖完整行情数据，可在本地直接执行。
+`tests/` 覆盖费用、指标归一化、T+1 成交、涨停不可买、网格样本内约束和 CLI 默认配置。测试不依赖完整行情数据，可在本地直接执行。GitHub Actions 每次提交都会运行同一套测试和结果校验。
 
 ## 3. 系统架构（四层分离）
 
