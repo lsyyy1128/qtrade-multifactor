@@ -1,4 +1,4 @@
-"""自动生成 Markdown 结果报告（成员 2 出结果 → 成员 3 扩写成技术报告）。"""
+"""自动生成 Markdown 结果报告。"""
 
 from __future__ import annotations
 
