@@ -1,0 +1,29 @@
+{
+  "checked_date": "2026-12-01",
+  "command": "python run_backtest.py --config configs/final.json --out output/rerun_check",
+  "market_pkl_sha256": "aaeb8ea512054eb0f9ac7801b025205fe91955086db141a95891cb6800b18081",
+  "market_shape": {
+    "codes": 5040,
+    "trading_days": 2892,
+    "date_start": "2015-01-05",
+    "date_end": "2026-11-27"
+  },
+  "reported_metrics": {
+    "total_return": 0.23757757654104794,
+    "cagr": 0.02519178961225932,
+    "max_drawdown": -0.15700932238094845,
+    "sharpe": 0.09976831402682636
+  },
+  "files_compared": [
+    "output/nav.csv",
+    "output/trades.csv",
+    "output/metrics.json",
+    "output/config_used.json"
+  ],
+  "result": "identical_after_newline_normalization",
+  "notes": [
+    "The original files use LF and newly generated Windows files use CRLF.",
+    "After normalizing CRLF to LF, all four files have identical SHA256 hashes.",
+    "The 525 MB market.pkl cache is intentionally excluded from Git."
+  ]
+}

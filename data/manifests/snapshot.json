@@ -11,6 +11,7 @@
     "sh.000300",
     "sh.000905"
   ],
+  "market_pkl_sha256": "aaeb8ea512054eb0f9ac7801b025205fe91955086db141a95891cb6800b18081",
   "raw_data_committed": false,
   "notes": [
     "Raw CSV files and market.pkl are excluded from Git because of size.",
