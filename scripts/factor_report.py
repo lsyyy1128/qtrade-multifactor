@@ -1,4 +1,4 @@
-"""因子有效性报告：Rank IC、IC_IR、分组收益，并输出图表（成员 1 的“策略设计”证据）。
+"""因子有效性报告：Rank IC、IC_IR、分组收益，并输出图表。
 
     python scripts/factor_report.py
 

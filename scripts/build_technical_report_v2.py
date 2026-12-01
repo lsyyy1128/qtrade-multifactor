@@ -1,4 +1,4 @@
-"""构建 v2 最终技术报告。"""
+"""构建 v2 技术部分报告。"""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from docx.shared import Cm, Inches, Pt, RGBColor
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "docs" / "量化交易课程最终技术报告_v2.docx"
+OUTPUT = ROOT / "docs" / "量化交易系统技术部分报告_v2.docx"
 ANALYSIS = ROOT / "output" / "analysis_v2"
 BLACK = RGBColor(0, 0, 0)
 DARK_BLUE = "24465A"
@@ -208,19 +208,19 @@ def build() -> Path:
 
     doc = Document()
     _style_document(doc)
-    doc.core_properties.title = "量化交易课程多因子选股与趋势择时系统技术报告"
+    doc.core_properties.title = "量化交易系统技术部分报告"
     doc.core_properties.subject = "多因子选股、趋势择时、回测与实验研究"
     doc.core_properties.author = "量化交易课程项目组"
 
     title = doc.add_paragraph(style="Title")
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     title.paragraph_format.space_before = Pt(80)
-    run = title.add_run("量化交易课程多因子选股与趋势择时系统技术报告")
+    run = title.add_run("量化交易系统技术部分报告")
     _set_run_font(run, size=24, bold=True)
 
     subtitle = doc.add_paragraph()
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = subtitle.add_run("最终稳健版 v2")
+    run = subtitle.add_run("多因子选股与趋势择时 v2")
     _set_run_font(run, size=14, bold=False, color=RGBColor(70, 70, 70))
 
     cover = doc.add_table(rows=4, cols=2)
@@ -603,6 +603,10 @@ dates -> eligible universe -> factor panels
             ["证据截图", "测试、回测、逻辑修复和 Actions 页面"],
         ],
         widths=[5.0, 11.0],
+    )
+    _paragraph(
+        doc,
+        "项目由组长统筹需求拆解、开发优先级、结果验收和最终提交，成员一负责初始数据清洗与 Git 仓库初始化。数据口径、策略逻辑、回测结果、研究台和报告由全体成员共同复核。答辩以团队共同成果和协作过程为主线，不展开个人交付清单。",
     )
     doc.add_heading("第十章 AI 辅助与人工校验", level=1)
     _table(

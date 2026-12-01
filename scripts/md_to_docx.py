@@ -1,4 +1,4 @@
-"""把 docs/ 下的 Markdown 文档转成 Word（.docx），方便成员 3 直接并入技术报告。
+"""把 docs/ 下的 Markdown 文档转成 Word（.docx），用于报告编辑和归档。
 
     python scripts/md_to_docx.py            # 转换 docs/*.md 中指定的三份
     python scripts/md_to_docx.py a.md b.md  # 转换指定文件
@@ -22,10 +22,8 @@ from docx.shared import Pt, RGBColor, Cm
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-DEFAULT = ["策略规则卡.md", "策略章节初稿.md", "成员1工作计划与交付清单.md",
-           "回测配置说明.md", "项目实施与技术报告.md", "代码交付清单.md",
-           "数据说明与数据质量报告.md"]
-# 总交付报告由 build_master_report.py 生成（内容随指标动态拼装），不在此转换
+DEFAULT = ["策略规则卡.md", "回测配置说明.md", "数据说明与数据质量报告.md",
+           "模型卡.md", "决策记录.md", "实验研究_v2.md", "验收矩阵.md"]
 
 # 标题样式：(字号, 颜色, 段前, 段后)，对应 Markdown 的 ## / ### / ####
 HEADING_SPEC = {
@@ -235,9 +233,17 @@ def convert(md_path: Path) -> Path:
         m = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", line)
         if m:
             indent = len(m.group(1)) // 2
-            p = doc.add_paragraph(style="List Bullet" if m.group(2) in "-*" else "List Number")
+            ordered = m.group(2) not in "-*"
+            p = doc.add_paragraph()
             p.paragraph_format.left_indent = Cm(0.6 + 0.5 * indent)
             p.paragraph_format.space_after = Pt(2)
+            if ordered:
+                prefix = p.add_run(f"{m.group(2)} ")
+                prefix.font.name = "微软雅黑"
+                prefix.font.size = Pt(10.5)
+                p.paragraph_format.first_line_indent = Cm(-0.6)
+            else:
+                p.style = doc.styles["List Bullet"]
             _add_rich_text(p, m.group(3))
             i += 1
             continue
